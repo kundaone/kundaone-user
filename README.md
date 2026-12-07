@@ -37,11 +37,6 @@
     .badge-soon { position: absolute; top: -6px; right: 4px; background: var(--accent); color: white; font-size: 0.54rem; font-weight: 800; padding: 2px 5px; border-radius: 6px; }
     .cat-btn span.ico { font-size: 1.35rem; display: block; margin-bottom: 2px; }
 
-    .shop-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
-    .shop-chip { padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--border); background: white; font-size: 0.75rem; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
-    .shop-chip.active { border-color: var(--primary); background: #f0fdfa; color: var(--primary-dark); }
-    .shop-closed-banner { padding: 9px 12px; border-radius: 11px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; font-size: 0.82rem; font-weight: 800; margin-bottom: 10px; }
-
     .prod-card { background: white; border-radius: 15px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; }
     .prod-card.oos { opacity: 0.72; background: #fffafa; }
     .prod-img-wrap { width: 82px; height: 82px; border-radius: 12px; overflow: hidden; background: #f1f5f9; border: 1px solid #e2e8f0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
@@ -83,6 +78,7 @@
     .pill.closed { background: #fee2e2; color: #991b1b; }
     .pill.open { background: #dcfce7; color: #166534; }
     .service-note-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 8px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; margin-top: 8px; }
+    .loc-card { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 10px; margin-top: 8px; font-size: 0.78rem; }
 
     /* Account Page Tabs, Wallet & Refer */
     .acc-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 12px 0; padding-bottom: 4px; }
@@ -127,16 +123,11 @@
 
   <div class="card">
     <label>📍 ನಿಮ್ಮ ಡೆಲಿವರಿ / ಸೇವಾ ಝೋನ್ (Zone)</label>
-    <select id="zoneSelect" onchange="selectedShopId=''; renderCatalog();"></select>
+    <select id="zoneSelect" onchange="renderCatalog();"></select>
     <input type="text" id="searchInput" placeholder="🔍 ಮೀನು, ಚಿಕನ್, ದಿನಸಿ, ಹಣ್ಣು, ಫ್ಯಾನ್/ಟ್ಯಾಪ್ ಸೇವೆ ಹುಡುಕಿ..." oninput="renderCatalog()" style="margin-top:10px;">
   </div>
 
   <div class="cat-grid" id="catGridBox"></div>
-
-  <div id="shopsBarWrap" style="display:none;">
-    <div class="shop-strip" id="shopsStrip"></div>
-    <div id="shopStatusNotice"></div>
-  </div>
 
   <h2 id="catHeading" style="font-size:1.05rem; margin-bottom:10px;">ಇವತ್ತಿನ ತಾಜಾ ಮೀನು</h2>
   <div id="catalogList"></div>
@@ -161,20 +152,46 @@
     <div class="acc-tabs">
       <button type="button" class="acc-tab active" id="atab-profile" onclick="switchAccountTab('profile')">👤 Profile</button>
       <button type="button" class="acc-tab" id="atab-orders" onclick="switchAccountTab('orders')">📦 Orders</button>
-      <button type="button" class="acc-tab" id="atab-earnings" onclick="switchAccountTab('earnings')">💰 Earnings</button>
+      <button type="button" class="acc-tab" id="atab-earnings" onclick="switchAccountTab('earnings')">💰 Earnings & Withdraw</button>
       <button type="button" class="acc-tab" id="atab-refer" onclick="switchAccountTab('refer')">🎁 Refer & Earn</button>
       <button type="button" class="acc-tab" id="atab-share" onclick="switchAccountTab('share')">📤 Share & Help</button>
     </div>
 
-    <!-- 1. User Profile -->
+    <!-- 1. User Profile with Real Location & Security PIN -->
     <div id="apane-profile">
-      <label>ನಿಮ್ಮ ಹೆಸರು *</label>
-      <input type="text" id="profName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
-      <label>ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
-      <input type="tel" id="profPhone" maxlength="10" placeholder="9876543210">
-      <label>ಖಾಯಂ ವಿಳಾಸ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
-      <textarea id="profAddr" rows="2" placeholder="ಉದಾ: ಬಗ್ವಾಡಿ ಜಂಕ್ಷನ್"></textarea>
-      <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="saveUserProfile()">💾 Save Profile</button>
+      <div class="grid-2">
+        <div>
+          <label>ನಿಮ್ಮ ಹೆಸರು *</label>
+          <input type="text" id="profName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
+        </div>
+        <div>
+          <label>ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
+          <input type="tel" id="profPhone" maxlength="10" placeholder="9876543210">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>ಮನೆ ಸಂಖ್ಯೆ / ಫ್ಲಾಟ್ / ಬೀದಿ</label>
+          <input type="text" id="profHouse" placeholder="ಉದಾ: ಮನೆ ನಂ 12, ಭಾಗ್ವಾಡಿ">
+        </div>
+        <div>
+          <label>Profile PIN (4 ಅಂಕಿ — Security)</label>
+          <input type="password" id="profPin" maxlength="4" inputmode="numeric" placeholder="ಉದಾ: 1234">
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+        <label style="margin:0;">ನಿಜವಾದ ವಿಳಾಸ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
+        <button type="button" class="btn btn-sm btn-blue" onclick="detectRealLocation('profile')">📍 Use My Real GPS Location</button>
+      </div>
+      <textarea id="profAddr" rows="2" placeholder="ಉದಾ: ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ, ಹೇಮ್ಮಾಡಿ–ಕೊಲ್ಲೂರು ರಸ್ತೆ"></textarea>
+
+      <div class="loc-card" id="profLocBox">
+        <b>🗺️ Real GPS Location:</b> <span id="profLocText">ಇನ್ನೂ GPS Location ಸೆಟ್ ಮಾಡಿಲ್ಲ</span>
+      </div>
+
+      <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="saveUserProfile()">💾 Save Secure Profile</button>
     </div>
 
     <!-- 2. Order History -->
@@ -185,9 +202,9 @@
     <!-- 3. Earnings (Ad Commission + Refer Earn) & Withdraw -->
     <div id="apane-earnings" style="display:none;">
       <div class="wallet-box">
-        <small>Total Available Earnings (Ad + Refer Commission)</small>
+        <small>Total Available Earnings (Ad + Delivered Refer Bonus)</small>
         <b id="walletBalanceDisplay">₹0</b>
-        <small id="walletBreakdownSub" style="margin-top:4px;">Ad: ₹0 • Refer: ₹0 • Pending Withdraw: ₹0</small>
+        <small id="walletBreakdownSub" style="margin-top:4px;">Ad: ₹0 • Refer (Delivered): ₹0 • Pending Refer: ₹0 • Paid: ₹0</small>
       </div>
 
       <label>Withdraw ಮೊತ್ತ (₹) *</label>
@@ -224,12 +241,12 @@
       <div id="myWithdrawListBox" style="margin-top:12px;"></div>
     </div>
 
-    <!-- 4. Refer & Earn -->
+    <!-- 4. Refer & Earn (₹25 per Delivered Friend Order) -->
     <div id="apane-refer" style="display:none;">
       <div class="card" style="background:#f0fdfa; border-color:#99f6e4; margin-bottom:10px;">
-        <h4 style="font-size:1rem; color:var(--primary-dark);">🎁 ಸ್ನೇಹಿತರನ್ನು ರೆಫರ್ ಮಾಡಿ — ಹಣ ಗಳಿಸಿ!</h4>
+        <h4 style="font-size:1rem; color:var(--primary-dark);">🎁 ಸ್ನೇಹಿತರನ್ನು ರೆಫರ್ ಮಾಡಿ — ಪ್ರತಿ Delivered ಆರ್ಡರ್‌ಗೆ ₹25!</h4>
         <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-          ನಿಮ್ಮ Referral Code ಮೂಲಕ ಸ್ನೇಹಿತರು ಆ್ಯಪ್ ಬಳಸಿದಾಗ ಬರುವ ಕಮಿಷನ್ ಹಣ ನೇರವಾಗಿ ನಿಮ್ಮ <b>Earnings</b> ವ್ಯಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.
+          ನಿಮ್ಮ Referral Code ಮೂಲಕ ಸ್ನೇಹಿತರು ಆರ್ಡರ್ ಮಾಡಿ ಅದು <b>Delivered</b> ಆದ ತಕ್ಷಣ ನಿಮಗೆ <b>₹25</b> Bonus ನೇರವಾಗಿ ನಿಮ್ಮ <b>Earnings</b> ವ್ಯಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.
         </p>
         <div class="ref-code-box">
           <small style="color:var(--muted); font-weight:700;">ನಿಮ್ಮ Referral Code</small>
@@ -242,10 +259,11 @@
       </div>
 
       <div class="card" style="margin-bottom:0;">
-        <h4 style="font-size:0.9rem;">➕ Referral Bonus Claim / Apply Code</h4>
-        <small style="color:var(--muted);">ಸ್ನೇಹಿತರ Referral Code ಬಳಸಿದ್ದರೆ ಅಥವಾ ರೆಫರಲ್ ಬೋನಸ್ ದಾಖಲಿಸಲು ಇಲ್ಲಿ ನಮೂದಿಸಿ:</small>
-        <input type="text" id="refClaimCodeInput" placeholder="ಉದಾ: KF-9876" style="margin-top:8px;">
-        <button type="button" class="btn btn-sm btn-accent" style="width:100%; margin-top:8px;" onclick="claimReferralBonus()">✨ Add ₹50 Refer Bonus to Earnings</button>
+        <h4 style="font-size:0.9rem;">📋 ನಿಮ್ಮ Referral Bonus ಸ್ಥಿತಿ (₹25 / Order)</h4>
+        <small style="color:var(--muted); display:block; margin-top:2px;">
+          ಸ್ನೇಹಿತರು Cart ನಲ್ಲಿ ನಿಮ್ಮ Referral Code ಹಾಕಿ ಆರ್ಡರ್ ಮಾಡಿದಾಗ Pending ಆಗಿ ಕಾಣುತ್ತದೆ; ಆರ್ಡರ್ Delivered ಆದಾಗ Earned ಆಗಿ ಬದಲಾಗುತ್ತದೆ.
+        </small>
+        <div id="myReferStatusListBox" style="margin-top:8px;"></div>
       </div>
     </div>
 
@@ -299,7 +317,7 @@
 <div class="modal" id="cartModal">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3>🛒 Cart, Price Breakup & Address</h3>
+      <h3>🛒 Cart, Price Breakup & Delivery Location</h3>
       <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('cartModal')">✕</button>
     </div>
     <div id="cartLines" style="margin-top:10px;"></div>
@@ -318,12 +336,31 @@
     <div id="serviceMaterialNote" class="service-note-box" style="display:none;">
       ℹ️ ಗಮನಿಸಿ: ಇದು ಸೇವಾ ಶುಲ್ಕ (Labour / Service Charge) ಮಾತ್ರ. ವೈರ್, ಟ್ಯಾಪ್, ಪೈಪ್ ಮುಂತಾದ ಸಾಮಗ್ರಿಗಳ (Spare Parts) ಬೆಲೆ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ.
     </div>
+
     <label>ನಿಮ್ಮ ಹೆಸರು *</label>
     <input type="text" id="cName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
-    <label>ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
-    <input type="tel" id="cPhone" maxlength="10" placeholder="9876543210">
-    <label>ವಿಳಾಸ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
-    <textarea id="cAddr" rows="2" placeholder="ಉದಾ: ಬಗ್ವಾಡಿ ಜಂಕ್ಷನ್"></textarea>
+
+    <div class="grid-2">
+      <div>
+        <label>ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
+        <input type="tel" id="cPhone" maxlength="10" placeholder="9876543210">
+      </div>
+      <div>
+        <label>ಮನೆ / ಕಟ್ಟಡ ವಿವರ</label>
+        <input type="text" id="cHouse" placeholder="ಉದಾ: ಮನೆ ನಂ 12">
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+      <label style="margin:0;">ಡೆಲಿವರಿ / ಸೇವಾ ವಿಳಾಸ & ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
+      <button type="button" class="btn btn-sm btn-blue" onclick="detectRealLocation('cart')">📍 Fetch Live GPS</button>
+    </div>
+    <textarea id="cAddr" rows="2" placeholder="ಉದಾ: ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ"></textarea>
+    <small id="cartGpsStatus" style="color:var(--primary-dark); font-weight:700; display:block; margin-top:3px;"></small>
+
+    <label>🎁 ಸ್ನೇಹಿತರ Referral Code (ಐಚ್ಛಿಕ — ಆರ್ಡರ್ Delivered ಆದಾಗ ₹25 Bonus)</label>
+    <input type="text" id="cFriendRefCode" placeholder="ಉದಾ: KF-1234">
+
     <label>ಪಾವತಿ ವಿಧಾನ (Payment Method) *</label>
     <div class="pay-box">
       <label class="pay-card">
@@ -335,6 +372,7 @@
         💳 Online (Razorpay)
       </label>
     </div>
+
     <label>ವಿಶೇಷ ಸೂಚನೆ / Note (ಐಚ್ಛಿಕ)</label>
     <input type="text" id="cNote" placeholder="ಉದಾ: ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ ಬನ್ನಿ / ಸಣ್ಣ ಪೀಸ್ ಮಾಡಿ...">
     <div style="display:flex; gap:10px; margin-top:14px;">
@@ -348,6 +386,7 @@
   const RAZORPAY_ACCOUNT_ID = "acc_T2ahvqX7PIBkZU";
   const RAZORPAY_MERCHANT_ID = "T2ahvqX7PIBkZU";
   const RAZORPAY_API_KEY_ID = "rzp_live_U8Q4r9KgFVCz3F";
+  const REFER_BONUS_AMOUNT = 25;
 
   const RTDB_BASE = "https://hudkoreels-22c3d-default-rtdb.firebaseio.com/kundafresh_rtdb";
   const ORDERS_KEY = "kundafresh_pro_orders_v1";
@@ -356,12 +395,11 @@
   const ADS_KEY = "kundafresh_media_ads_v1";
   const AD_INQ_KEY = "kundafresh_ad_inquiries_v1";
   const REFER_EARN_KEY = "kundafresh_refer_earnings_v1";
-  const WITHDRAW_KEY = "kundafresh_withdraw_requests_v1";
+  const WITHDRAW_KEY = "kundafresh_user_withdraws_v1";
+  const LEGACY_WITHDRAW_KEY = "kundafresh_withdraw_requests_v1";
   const PROFILE_KEY = "kundafresh_user_profile_v1";
   const CONFIG_KEY = "kundafresh_master_config_v1";
   const ZONES_KEY = "kundafresh_master_zones_v1";
-  const SHOPS_KEY = "kundafresh_master_shops_v1";
-  const SHOP_STATUS_KEY = "kundafresh_shop_status_v1";
   const CATS_KEY = "kundafresh_master_cats_v1";
 
   const DEFAULT_COUPONS = [
@@ -370,12 +408,6 @@
   ];
 
   const DEFAULT_ZONES = ["Bagvadi - Hemmadi - Noojadi - Haklady", "Kundapura - Koteshwara - Tekkatte"];
-  const DEFAULT_SHOPS = [
-    { shopId: "SHOP_FISH_Z1", name: "Fresh Fish - Zone 1", cat: "fish", zone: "Bagvadi - Hemmadi - Noojadi - Haklady" },
-    { shopId: "SHOP_CHICKEN_Z1", name: "Chicken - Zone 1", cat: "chicken", zone: "Bagvadi - Hemmadi - Noojadi - Haklady" },
-    { shopId: "SHOP_FISH_Z2", name: "Fresh Fish - Zone 2", cat: "fish", zone: "Kundapura - Koteshwara - Tekkatte" },
-    { shopId: "SHOP_CHICKEN_Z2", name: "Chicken - Zone 2", cat: "chicken", zone: "Kundapura - Koteshwara - Tekkatte" }
-  ];
 
   const DEFAULT_CATS = [
     { key: "fish", icon: "🐟", label: "Fresh Fish", live: true },
@@ -487,14 +519,81 @@
   let adIndex = 0;
   let adTimer = null;
   let currentCat = "fish";
-  let selectedShopId = "";
   let draftState = {};
   let cart = [];
   let appliedDiscount = 0;
   let appliedCouponCode = "";
+  let currentGeoLocation = null;
 
   function getUserProfile() {
     try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch (e) { return {}; }
+  }
+
+  function renderLocationSummaryUI(loc) {
+    const profEl = document.getElementById("profLocText");
+    const cartEl = document.getElementById("cartGpsStatus");
+    if (loc && loc.lat && loc.lng) {
+      const latNum = Number(loc.lat).toFixed(6);
+      const lngNum = Number(loc.lng).toFixed(6);
+      const mapsUrl = loc.mapsUrl || `https://www.google.com/maps?q=${latNum},${lngNum}`;
+      if (profEl) {
+        profEl.innerHTML = `${esc(loc.placeLabel || "GPS Captured")} (${latNum}, ${lngNum}) • <a href="${escAttr(mapsUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-weight:800;">Open Map</a>`;
+      }
+      if (cartEl) {
+        cartEl.textContent = `✓ Live GPS Set: ${latNum}, ${lngNum}`;
+      }
+    } else {
+      if (profEl) profEl.textContent = "ಇನ್ನೂ GPS Location ಸೆಟ್ ಮಾಡಿಲ್ಲ (Delivery Boy ಗೆ ಸುಲಭವಾಗಲು GPS ಒತ್ತಿ)";
+      if (cartEl) cartEl.textContent = "";
+    }
+  }
+
+  function detectRealLocation(target = "profile") {
+    if (!navigator.geolocation) {
+      toast("ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ GPS Location ಸಪೋರ್ಟ್ ಇಲ್ಲ.");
+      return;
+    }
+    toast("📍 ನಿಮ್ಮ Real GPS Location ಪಡೆಯಲಾಗುತ್ತಿದೆ...");
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+        let placeLabel = `GPS (${lat}, ${lng})`;
+        let reverseAddr = "";
+
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.display_name) {
+              reverseAddr = String(data.display_name).split(",").slice(0, 4).join(", ").trim();
+              placeLabel = reverseAddr || placeLabel;
+            }
+          }
+        } catch (e) {}
+
+        currentGeoLocation = { lat, lng, mapsUrl, placeLabel, updatedAt: new Date().toLocaleString() };
+
+        const profAddrEl = document.getElementById("profAddr");
+        const cartAddrEl = document.getElementById("cAddr");
+        const liveAddrText = reverseAddr || `Live GPS Location (${lat}, ${lng}) — ${mapsUrl}`;
+
+        if (target === "profile" && profAddrEl) {
+          profAddrEl.value = liveAddrText;
+        }
+        if (target === "cart" && cartAddrEl) {
+          cartAddrEl.value = liveAddrText;
+        }
+
+        renderLocationSummaryUI(currentGeoLocation);
+        toast("📍 Live GPS ವಿಳಾಸ ಮತ್ತು Map ಲಿಂಕ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
+      },
+      () => {
+        toast("Location Permission Allow ಮಾಡಿ ಅಥವಾ ವಿಳಾಸವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯಿರಿ.");
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
   }
 
   function getMyReferralCode() {
@@ -507,23 +606,46 @@
 
   function loadProfileIntoInputs() {
     const p = getUserProfile();
+    if (p.location && p.location.lat && p.location.lng) {
+      currentGeoLocation = p.location;
+    }
     if (document.getElementById("profName")) document.getElementById("profName").value = p.name || "";
     if (document.getElementById("profPhone")) document.getElementById("profPhone").value = p.phone || "";
+    if (document.getElementById("profHouse")) document.getElementById("profHouse").value = p.house || "";
+    if (document.getElementById("profPin")) document.getElementById("profPin").value = p.pin || "";
     if (document.getElementById("profAddr")) document.getElementById("profAddr").value = p.addr || "";
     if (document.getElementById("myRefCodeDisplay")) document.getElementById("myRefCodeDisplay").textContent = getMyReferralCode();
+    renderLocationSummaryUI(currentGeoLocation);
   }
 
   function saveUserProfile() {
     const name = (document.getElementById("profName").value || "").trim();
     const phone = (document.getElementById("profPhone").value || "").trim();
+    const house = (document.getElementById("profHouse").value || "").trim();
+    const pin = (document.getElementById("profPin").value || "").trim();
     const addr = (document.getElementById("profAddr").value || "").trim();
+
     if (!name || !/^[6-9][0-9]{9}$/.test(phone) || !addr) {
       toast("ಹೆಸರು, 10 ಅಂಕಿಯ ಫೋನ್ ಮತ್ತು ವಿಳಾಸ ನಮೂದಿಸಿ.");
       return;
     }
-    localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, phone, addr }));
+    if (pin && !/^[0-9]{4}$/.test(pin)) {
+      toast("Profile PIN 4 ಅಂಕಿಯ ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು (ಉದಾ: 1234).");
+      return;
+    }
+
+    const prev = getUserProfile();
+    const savedLoc = currentGeoLocation || prev.location || null;
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({
+      name,
+      phone,
+      house,
+      pin: pin || prev.pin || "",
+      addr,
+      location: savedLoc
+    }));
     loadProfileIntoInputs();
-    toast("Profile ಸೇವ್ ಆಗಿದೆ!");
+    toast("🔒 Secure Profile & Location ಸೇವ್ ಆಗಿದೆ!");
   }
 
   function openAccountModal(tabName = "profile") {
@@ -539,7 +661,10 @@
     });
     if (tabName === "orders") renderOrderHistoryModal();
     if (tabName === "earnings") renderEarningsAndWithdraws();
-    if (tabName === "refer") loadProfileIntoInputs();
+    if (tabName === "refer") {
+      loadProfileIntoInputs();
+      renderReferStatusList();
+    }
   }
 
   function getAdInquiries() {
@@ -550,8 +675,54 @@
     try { const a = JSON.parse(localStorage.getItem(REFER_EARN_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
 
+  async function saveReferEarningsList(arr) {
+    localStorage.setItem(REFER_EARN_KEY, JSON.stringify(arr));
+    await rtdbPut("refer_earnings", arr);
+  }
+
+  // Syncs referral bonus status with order status: bonus unlocks ONLY when friend's order is Delivered/Completed
+  async function syncReferralsWithOrders() {
+    const orders = getOrders();
+    const refs = getReferEarningsList();
+    if (!refs.length) return;
+    let changed = false;
+
+    refs.forEach(r => {
+      if (!r || !r.orderId) return;
+      const ord = orders.find(o => o && o.id === r.orderId);
+      if (!ord) return;
+      const st = String(ord.status || "").toLowerCase();
+      if (st === "delivered" || st === "completed") {
+        if (r.status !== "Earned") {
+          r.status = "Earned";
+          r.earnedAt = new Date().toLocaleString();
+          changed = true;
+        }
+      } else if (st === "cancelled" || st === "canceled" || st === "rejected") {
+        if (r.status !== "Cancelled") {
+          r.status = "Cancelled";
+          changed = true;
+        }
+      }
+    });
+
+    if (changed) {
+      await saveReferEarningsList(refs);
+    }
+  }
+
   function getWithdrawRequests() {
-    try { const a = JSON.parse(localStorage.getItem(WITHDRAW_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    try {
+      const a = JSON.parse(localStorage.getItem(WITHDRAW_KEY) || "null");
+      if (Array.isArray(a)) return a.filter(Boolean);
+      const leg = JSON.parse(localStorage.getItem(LEGACY_WITHDRAW_KEY) || "[]");
+      return Array.isArray(leg) ? leg.filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveWithdrawRequests(arr) {
+    localStorage.setItem(WITHDRAW_KEY, JSON.stringify(arr));
+    localStorage.setItem(LEGACY_WITHDRAW_KEY, JSON.stringify(arr));
   }
 
   function isSameUser(recordPhone, recordNameOrRef) {
@@ -572,18 +743,57 @@
     }, 0);
   }
 
-  function getReferCommissionEarned() {
-    return getReferEarningsList().reduce((sum, r) => {
-      if (!r || !isSameUser(r.userPhone, r.userName)) return sum;
-      return sum + Math.max(0, Number(r.amount) || 0);
-    }, 0);
+  function getReferTotalsByUser() {
+    const myCode = getMyReferralCode().toUpperCase();
+    let earned = 0;
+    let pending = 0;
+    const mine = [];
+
+    getReferEarningsList().forEach(r => {
+      if (!r) return;
+      const isMineByCode = r.referrerCode && String(r.referrerCode).toUpperCase() === myCode;
+      const isMineByUser = isSameUser(r.userPhone, r.userName);
+      if (!isMineByCode && !isMineByUser) return;
+
+      const amt = Math.max(0, Number(r.amount) || REFER_BONUS_AMOUNT);
+      const st = r.status || "Pending Order Delivery";
+      mine.push({ ...r, amount: amt, status: st });
+      if (st === "Earned") earned += amt;
+      else if (st === "Pending Order Delivery") pending += amt;
+    });
+
+    return { earned, pending, mine };
+  }
+
+  function renderReferStatusList() {
+    const box = document.getElementById("myReferStatusListBox");
+    if (!box) return;
+    const { mine } = getReferTotalsByUser();
+    if (!mine.length) {
+      box.innerHTML = "<small style='color:var(--muted); display:block; margin-top:6px;'>ಇನ್ನೂ ಯಾವುದೇ Referral ಆರ್ಡರ್ ದಾಖಲಾಗಿಲ್ಲ. ಸ್ನೇಹಿತರು ಆರ್ಡರ್ ಮಾಡುವಾಗ ನಿಮ್ಮ ಕೋಡ್ ಹಾಕಿದಾಗ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</small>";
+      return;
+    }
+    box.innerHTML = mine.map(r => {
+      const cls = r.status === "Earned" ? "open" : r.status === "Cancelled" ? "closed" : "";
+      return `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b>₹${r.amount} • Order #${esc(r.orderId || "-")}</b>
+            <span class="pill ${cls}">${esc(r.status)}</span>
+          </div>
+          <small style="color:var(--muted); display:block; margin-top:3px;">
+            Code: ${esc(r.referrerCode || "")} • Friend: ${esc(r.friendName || "Customer")}
+          </small>
+        </div>
+      `;
+    }).join("");
   }
 
   function getUserWithdrawTotals() {
     let pending = 0;
     let paid = 0;
     getWithdrawRequests().forEach(w => {
-      if (!w || w.status === "Rejected" || !isSameUser(w.userPhone, w.userName)) return;
+      if (!w || w.status === "Rejected" || !isSameUser(w.userPhone || w.phone, w.userName || w.name)) return;
       const amt = Math.max(0, Number(w.amount) || 0);
       if (w.status === "Paid") paid += amt;
       else pending += amt;
@@ -593,15 +803,15 @@
 
   function renderEarningsAndWithdraws() {
     const adEarned = getAdCommissionEarned();
-    const referEarned = getReferCommissionEarned();
+    const { earned: referEarned, pending: referPending } = getReferTotalsByUser();
     const totalEarned = adEarned + referEarned;
-    const { pending, paid } = getUserWithdrawTotals();
-    const available = Math.max(0, totalEarned - pending - paid);
+    const { pending: wdPending, paid: wdPaid } = getUserWithdrawTotals();
+    const available = Math.max(0, totalEarned - wdPending - wdPaid);
 
     document.getElementById("walletBalanceDisplay").textContent = "₹" + available;
-    document.getElementById("walletBreakdownSub").textContent = `Ad: ₹${adEarned} • Refer: ₹${referEarned} • Pending: ₹${pending}`;
+    document.getElementById("walletBreakdownSub").textContent = `Ad: ₹${adEarned} • Refer: ₹${referEarned} • Pending Refer: ₹${referPending} • Paid: ₹${wdPaid}`;
 
-    const mineList = getWithdrawRequests().filter(w => w && isSameUser(w.userPhone, w.userName));
+    const mineList = getWithdrawRequests().filter(w => w && isSameUser(w.userPhone || w.phone, w.userName || w.name));
     const box = document.getElementById("myWithdrawListBox");
     if (!mineList.length) {
       box.innerHTML = "<small style='color:var(--muted);'>ಇನ್ನೂ ಯಾವುದೇ Withdraw ವಿನಂತಿ ಇಲ್ಲ.</small>";
@@ -616,7 +826,7 @@
               <span class="pill ${cls}">${esc(st)}</span>
             </div>
             <small style="color:var(--muted); display:block; margin-top:3px;">
-              ${esc(w.destSummary || "")} • ${esc(w.createdAt || "")}
+              ${esc(w.destSummary || w.upiId || "")} • ${esc(w.createdAt || "")}
             </small>
           </div>
         `;
@@ -635,12 +845,14 @@
     const amt = Math.round(Number(document.getElementById("wdAmount").value || 0));
     const method = document.getElementById("wdMethod").value;
 
-    const totalEarned = getAdCommissionEarned() + getReferCommissionEarned();
+    const adEarned = getAdCommissionEarned();
+    const { earned: referEarned } = getReferTotalsByUser();
+    const totalEarned = adEarned + referEarned;
     const { pending, paid } = getUserWithdrawTotals();
     const available = Math.max(0, totalEarned - pending - paid);
 
     if (amt <= 0) { toast("ಸರಿಯಾದ Withdraw ಮೊತ್ತ (₹) ಹಾಕಿ."); return; }
-    if (amt > available) { toast(`ನಿಮ್ಮಲ್ಲಿ ಲಭ್ಯವಿರುವ ಹಣ ₹${available} ಮಾತ್ರ.`); return; }
+    if (amt > available) { toast(`ನಿಮ್ಮಲ್ಲಿ ಲಭ್ಯವಿರುವ ಹಣ ₹${available} ಮಾತ್ರ (Delivered ಆರ್ಡರ್‌ಗಳ ಬೋನಸ್ ಮಾತ್ರ withdraw ಮಾಡಬಹುದು).`); return; }
 
     let destSummary = "";
     let details = {};
@@ -673,18 +885,18 @@
     };
 
     wList.unshift(reqObj);
-    localStorage.setItem(WITHDRAW_KEY, JSON.stringify(wList));
-    await rtdbPut("withdraw_requests", wList);
+    saveWithdrawRequests(wList);
+    await rtdbPut("user_withdraws", wList);
 
     document.getElementById("wdAmount").value = "";
     renderEarningsAndWithdraws();
-    toast(`₹${amt} Withdraw ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!`);
+    toast(`₹${amt} Withdraw ವಿನಂತಿ Admin ಗೆ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!`);
   }
 
   function shareReferWhatsApp() {
     const code = getMyReferralCode();
     const url = window.location.href;
-    const text = encodeURIComponent(`🎁 KundaFresh ಆ್ಯಪ್ ಬಳಸಿ! ನನ್ನ Referral Code: ${code}\nಲಿಂಕ್: ${url}`);
+    const text = encodeURIComponent(`🎁 KundaFresh ಆ್ಯಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡುವಾಗ ನನ್ನ Referral Code (${code}) ಹಾಕಿ! ಆರ್ಡರ್ Delivered ಆದಾಗ ₹25 Bonus ಸಿಗುತ್ತದೆ.\nಲಿಂಕ್: ${url}`);
     window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   }
 
@@ -695,26 +907,6 @@
     } else {
       toast(code);
     }
-  }
-
-  async function claimReferralBonus() {
-    const code = (document.getElementById("refClaimCodeInput").value || "").trim().toUpperCase();
-    if (!code) { toast("Referral Code ನಮೂದಿಸಿ."); return; }
-    const prof = getUserProfile();
-    const list = getReferEarningsList();
-    const bonus = 50;
-    list.unshift({
-      id: "REF-" + Math.floor(1000 + Math.random() * 9000),
-      userName: prof.name || "User",
-      userPhone: prof.phone || "",
-      code,
-      amount: bonus,
-      createdAt: new Date().toLocaleString()
-    });
-    localStorage.setItem(REFER_EARN_KEY, JSON.stringify(list));
-    await rtdbPut("refer_earnings", list);
-    document.getElementById("refClaimCodeInput").value = "";
-    toast(`₹${bonus} Refer Bonus ನಿಮ್ಮ Earnings ಗೆ ಸೇರಿದೆ!`);
   }
 
   function shareAppWhatsApp() {
@@ -751,18 +943,17 @@
   }
 
   async function pullCloudData() {
-    const [cloudOrders, cloudCatalog, cloudCoupons, cloudAds, cloudInq, cloudRef, cloudWd, cloudConfig, cloudZones, cloudShops, cloudShopStatus, cloudCats] = await Promise.all([
+    const [cloudOrders, cloudCatalog, cloudCoupons, cloudAds, cloudInq, cloudRef, cloudUserWd, cloudLegacyWd, cloudConfig, cloudZones, cloudCats] = await Promise.all([
       rtdbGet("orders"),
       rtdbGet("catalog"),
       rtdbGet("coupons"),
       rtdbGet("ads"),
       rtdbGet("ad_inquiries"),
       rtdbGet("refer_earnings"),
+      rtdbGet("user_withdraws"),
       rtdbGet("withdraw_requests"),
       rtdbGet("config"),
       rtdbGet("zones"),
-      rtdbGet("shops"),
-      rtdbGet("shop_status"),
       rtdbGet("cats")
     ]);
     if (Array.isArray(cloudOrders)) localStorage.setItem(ORDERS_KEY, JSON.stringify(cloudOrders));
@@ -771,14 +962,17 @@
     if (Array.isArray(cloudAds)) localStorage.setItem(ADS_KEY, JSON.stringify(cloudAds));
     if (Array.isArray(cloudInq)) localStorage.setItem(AD_INQ_KEY, JSON.stringify(cloudInq));
     if (Array.isArray(cloudRef)) localStorage.setItem(REFER_EARN_KEY, JSON.stringify(cloudRef));
-    if (Array.isArray(cloudWd)) localStorage.setItem(WITHDRAW_KEY, JSON.stringify(cloudWd));
+
+    const resolvedWd = Array.isArray(cloudUserWd) ? cloudUserWd : (Array.isArray(cloudLegacyWd) ? cloudLegacyWd : null);
+    if (Array.isArray(resolvedWd)) saveWithdrawRequests(resolvedWd);
+
     if (cloudConfig && typeof cloudConfig === "object") localStorage.setItem(CONFIG_KEY, JSON.stringify(cloudConfig));
     if (Array.isArray(cloudZones) && cloudZones.length) localStorage.setItem(ZONES_KEY, JSON.stringify(cloudZones));
-    if (Array.isArray(cloudShops) && cloudShops.length) localStorage.setItem(SHOPS_KEY, JSON.stringify(cloudShops));
-    if (cloudShopStatus && typeof cloudShopStatus === "object") localStorage.setItem(SHOP_STATUS_KEY, JSON.stringify(cloudShopStatus));
     if (Array.isArray(cloudCats) && cloudCats.length) {
       localStorage.setItem(CATS_KEY, JSON.stringify(normalizeCatsList(cloudCats)));
     }
+
+    await syncReferralsWithOrders();
 
     syncZoneDropdown();
     renderCategories();
@@ -788,6 +982,7 @@
     if (document.getElementById("accountModal").classList.contains("open")) {
       renderOrderHistoryModal();
       renderEarningsAndWithdraws();
+      renderReferStatusList();
     }
     if (document.getElementById("cartModal").classList.contains("open") && cart.length) {
       renderAvailableCouponChips();
@@ -838,7 +1033,6 @@
       return;
     }
     currentCat = key;
-    selectedShopId = "";
     renderCategories();
     const titles = {
       fish: "ಇವತ್ತಿನ ತಾಜಾ ಮೀನು",
@@ -873,28 +1067,12 @@
     }
   }
 
-  function getShops() {
-    const raw = localStorage.getItem(SHOPS_KEY);
-    if (!raw) { localStorage.setItem(SHOPS_KEY, JSON.stringify(DEFAULT_SHOPS)); return [...DEFAULT_SHOPS]; }
-    try { const a = JSON.parse(raw); return Array.isArray(a) && a.length ? a : [...DEFAULT_SHOPS]; } catch (e) { return [...DEFAULT_SHOPS]; }
-  }
-
-  function getShopStatusMap() {
-    try { return JSON.parse(localStorage.getItem(SHOP_STATUS_KEY) || "{}"); } catch (e) { return {}; }
-  }
-
-  function isShopOpen(shopId) {
-    if (!shopId) return true;
-    const map = getShopStatusMap();
-    return map[shopId] === undefined ? true : Boolean(map[shopId]);
-  }
-
   function toast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(window._t);
-    window._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    window._t = setTimeout(() => { el.style.display = "none"; }, 2400);
   }
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -1042,11 +1220,6 @@
     await rtdbPut("orders", a);
   }
 
-  function selectShopFilter(shopId) {
-    selectedShopId = shopId;
-    renderCatalog();
-  }
-
   function ensureDraft(prod) {
     if (!draftState[prod.id]) {
       const bType = getBillingType(prod.cat);
@@ -1073,39 +1246,8 @@
     const zone = document.getElementById("zoneSelect").value;
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
 
-    const zoneCatShops = getShops().filter(s => s.zone === zone && s.cat === currentCat);
-    const shopsWrap = document.getElementById("shopsBarWrap");
-    const stripEl = document.getElementById("shopsStrip");
-    const noticeEl = document.getElementById("shopStatusNotice");
-
-    if (zoneCatShops.length) {
-      if (!selectedShopId || !zoneCatShops.some(s => s.shopId === selectedShopId)) {
-        selectedShopId = zoneCatShops[0].shopId;
-      }
-      shopsWrap.style.display = "block";
-      stripEl.innerHTML = zoneCatShops.map(s => {
-        const open = isShopOpen(s.shopId);
-        return `
-          <button type="button" class="shop-chip ${s.shopId === selectedShopId ? "active" : ""}" onclick="selectShopFilter('${escAttr(s.shopId)}')">
-            <span>${esc(s.name || s.shopId)}</span>
-            <span class="pill ${open ? "open" : "closed"}">${open ? "OPEN" : "CLOSED"}</span>
-          </button>
-        `;
-      }).join("");
-
-      const activeShop = zoneCatShops.find(s => s.shopId === selectedShopId) || zoneCatShops[0];
-      const shopIsOpen = isShopOpen(activeShop.shopId);
-      noticeEl.innerHTML = shopIsOpen
-        ? ""
-        : `<div class="shop-closed-banner">🔴 ${esc(activeShop.name || activeShop.shopId)} ಸದ್ಯಕ್ಕೆ CLOSED ಆಗಿದೆ. ಆರ್ಡರ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.</div>`;
-    } else {
-      shopsWrap.style.display = "none";
-      noticeEl.innerHTML = "";
-    }
-
     const items = getCatalog().filter(p => {
       if (p.zone !== zone || p.cat !== currentCat) return false;
-      if (selectedShopId && zoneCatShops.length && p.shopId && p.shopId !== selectedShopId) return false;
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
     });
@@ -1124,8 +1266,6 @@
       const amt = Math.round(Number(p.pricePer500g) * unitMultiplier);
       const cutOpts = getCutOptions(p.cat);
       const inStock = p.inStock !== false;
-      const shopOpen = isShopOpen(p.shopId);
-      const canAdd = inStock && shopOpen;
 
       const presetHtml = bType === "weight" ? `
         <div class="wt-pills">
@@ -1141,9 +1281,7 @@
 
       const btnLabel = !inStock
         ? "ಲಭ್ಯವಿಲ್ಲ"
-        : !shopOpen
-          ? "Shop Closed"
-          : (isServiceCat(p.cat) ? "+ Book Service" : "+ Add to Cart");
+        : (isServiceCat(p.cat) ? "+ Book Service" : "+ Add to Cart");
 
       return `
         <div class="prod-card ${!inStock ? "oos" : ""}">
@@ -1165,7 +1303,7 @@
             </div>
             <div class="price-bar">
               <span class="price-now">₹${amt}</span>
-              <button type="button" class="btn btn-sm" ${!canAdd ? "disabled" : ""} onclick="addToCart('${p.id}')">
+              <button type="button" class="btn btn-sm" ${!inStock ? "disabled" : ""} onclick="addToCart('${p.id}')">
                 ${btnLabel}
               </button>
             </div>
@@ -1179,7 +1317,6 @@
     const p = getCatalog().find(x => x.id === prodId);
     if (!p) return;
     if (p.inStock === false) { toast("ಈ ಐಟಂ / ಸೇವೆ ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ."); return; }
-    if (!isShopOpen(p.shopId)) { toast("ಈ ಶಾಪ್ ಸದ್ಯಕ್ಕೆ CLOSED ಆಗಿದೆ."); return; }
     const d = ensureDraft(p);
     const bType = getBillingType(p.cat);
     const unitMultiplier = bType === "weight" ? (d.grams / 500) : d.grams;
@@ -1345,9 +1482,14 @@
   function openCartModal() {
     if (!cart.length) return;
     const prof = getUserProfile();
+    if (prof.location && prof.location.lat && prof.location.lng) {
+      currentGeoLocation = prof.location;
+    }
     if (prof.name && !document.getElementById("cName").value) document.getElementById("cName").value = prof.name;
     if (prof.phone && !document.getElementById("cPhone").value) document.getElementById("cPhone").value = prof.phone;
+    if (prof.house && !document.getElementById("cHouse").value) document.getElementById("cHouse").value = prof.house;
     if (prof.addr && !document.getElementById("cAddr").value) document.getElementById("cAddr").value = prof.addr;
+    renderLocationSummaryUI(currentGeoLocation);
     renderAvailableCouponChips();
     if (appliedCouponCode) revalidateAppliedCoupon(false);
     renderCartModal();
@@ -1379,16 +1521,50 @@
     `;
   }
 
+  async function recordPendingReferralIfValid(orderObj, friendRefCode) {
+    const cleanCode = String(friendRefCode || "").trim().toUpperCase();
+    if (!cleanCode) return false;
+
+    const myCode = getMyReferralCode().toUpperCase();
+    if (cleanCode === myCode) {
+      toast("ನಿಮ್ಮ ಸ್ವಂತ Referral Code ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ.");
+      return false;
+    }
+
+    const refs = getReferEarningsList();
+    if (refs.some(r => r && r.orderId === orderObj.id)) return false;
+
+    refs.unshift({
+      id: "REF-" + Math.floor(1000 + Math.random() * 9000),
+      orderId: orderObj.id,
+      referrerCode: cleanCode,
+      friendName: orderObj.name,
+      friendPhone: orderObj.phone,
+      amount: REFER_BONUS_AMOUNT,
+      status: "Pending Order Delivery",
+      createdAt: new Date().toLocaleString()
+    });
+    await saveReferEarningsList(refs);
+    return true;
+  }
+
   async function saveConfirmedOrder(customerData, paymentDetails) {
     const t = getTotals();
     const orders = getOrders();
+    const prevProf = getUserProfile();
+    const loc = customerData.location || prevProf.location || null;
+    const fullAddr = customerData.house ? `${customerData.house}, ${customerData.addr}` : customerData.addr;
+
     const obj = {
       id: "KF" + Math.floor(1000 + Math.random() * 9000),
       shopId: cart[0].shopId,
       cat: cart[0].cat,
       name: customerData.name,
       phone: customerData.phone,
-      addr: customerData.addr,
+      addr: fullAddr,
+      location: loc,
+      mapsUrl: loc ? (loc.mapsUrl || `https://www.google.com/maps?q=${loc.lat},${loc.lng}`) : "",
+      referrerCode: customerData.referrerCode || null,
       note: customerData.note,
       zone: document.getElementById("zoneSelect").value,
       distanceKm: 3.5,
@@ -1415,26 +1591,46 @@
       rejectedBy: [],
       createdAt: new Date().toLocaleString()
     };
-    localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: customerData.name, phone: customerData.phone, addr: customerData.addr }));
+
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({
+      name: customerData.name,
+      phone: customerData.phone,
+      house: customerData.house || prevProf.house || "",
+      pin: prevProf.pin || "",
+      addr: customerData.addr,
+      location: loc
+    }));
+
     orders.unshift(obj);
     await saveOrders(orders);
+    const hasRef = await recordPendingReferralIfValid(obj, customerData.referrerCode);
+
     cart = [];
     appliedDiscount = 0;
     appliedCouponCode = "";
     document.getElementById("cNote").value = "";
+    document.getElementById("cFriendRefCode").value = "";
     document.getElementById("couponCodeInput").value = "";
     document.getElementById("couponStatusMsg").textContent = "";
     syncCartBar();
     closeModal("cartModal");
-    toast(`ಆರ್ಡರ್ #${obj.id} (${paymentDetails.method}) ಸಲ್ಲಿಕೆಯಾಗಿದೆ!`);
+
+    if (hasRef) {
+      toast(`ಆರ್ಡರ್ #${obj.id} ಸಲ್ಲಿಕೆಯಾಗಿದೆ! ಆರ್ಡರ್ Delivered ಆದಾಗ ₹${REFER_BONUS_AMOUNT} Referral Bonus ಸಿಗುತ್ತದೆ.`);
+    } else {
+      toast(`ಆರ್ಡರ್ #${obj.id} (${paymentDetails.method}) ಸಲ್ಲಿಕೆಯಾಗಿದೆ!`);
+    }
   }
 
   async function submitOrder() {
     const name = (document.getElementById("cName").value || "").trim();
     const phone = (document.getElementById("cPhone").value || "").trim();
+    const house = (document.getElementById("cHouse").value || "").trim();
     const addr = (document.getElementById("cAddr").value || "").trim();
+    const referrerCode = (document.getElementById("cFriendRefCode").value || "").trim().toUpperCase();
     const note = (document.getElementById("cNote").value || "").trim();
     const payMethod = document.querySelector('input[name="userPayMethod"]:checked')?.value || "COD";
+    const loc = currentGeoLocation || getUserProfile().location || null;
 
     if (!name || !/^[6-9][0-9]{9}$/.test(phone) || !addr) {
       toast("ಹೆಸರು, 10 ಅಂಕಿಯ ಫೋನ್ ಮತ್ತು ವಿಳಾಸ ನಮೂದಿಸಿ.");
@@ -1447,8 +1643,10 @@
       return;
     }
 
+    const custPayload = { name, phone, house, addr, referrerCode, note, location: loc };
+
     if (payMethod === "COD") {
-      await saveConfirmedOrder({ name, phone, addr, note }, { method: "COD", status: "Pending COD" });
+      await saveConfirmedOrder(custPayload, { method: "COD", status: "Pending COD" });
       return;
     }
 
@@ -1467,7 +1665,7 @@
       theme: { color: "#0f766e" },
       handler: async function (response) {
         await saveConfirmedOrder(
-          { name, phone, addr, note },
+          custPayload,
           {
             method: "RAZORPAY",
             status: "Paid Online",
@@ -1499,13 +1697,18 @@
     if (!box) return;
     box.innerHTML = !orders.length
       ? "<p style='color:var(--muted); margin-top:8px;'>ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಮಾಡಿಲ್ಲ.</p>"
-      : orders.map(o => `
-          <div class="order-card">
-            <div style="display:flex; justify-content:space-between;"><b>#${esc(o.id)} • ₹${Number(o.total || 0)}</b><span class="pill">${esc(o.status)}</span></div>
-            <small style="color:var(--muted); display:block; margin-top:3px;">${esc(o.addr)} • ${esc(o.paymentMethod || "COD")} (${esc(o.paymentStatus || "Pending")})</small>
-            ${o.note ? `<div class="order-note">📝 Note: ${esc(o.note)}</div>` : ""}
-          </div>
-        `).join("");
+      : orders.map(o => {
+          const mapLink = o.mapsUrl || (o.location && o.location.lat && o.location.lng ? `https://www.google.com/maps?q=${o.location.lat},${o.location.lng}` : "");
+          return `
+            <div class="order-card">
+              <div style="display:flex; justify-content:space-between;"><b>#${esc(o.id)} • ₹${Number(o.total || 0)}</b><span class="pill">${esc(o.status)}</span></div>
+              <small style="color:var(--muted); display:block; margin-top:3px;">${esc(o.addr)} • ${esc(o.paymentMethod || "COD")} (${esc(o.paymentStatus || "Pending")})</small>
+              ${o.referrerCode ? `<small style="color:#0f766e; font-weight:700; display:block; margin-top:2px;">🎁 Refer Code: ${esc(o.referrerCode)} (₹${REFER_BONUS_AMOUNT} on Delivery)</small>` : ""}
+              ${mapLink ? `<div style="margin-top:4px;"><a href="${escAttr(mapLink)}" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem; color:#0284c7; font-weight:800;">📍 Google Maps Location</a></div>` : ""}
+              ${o.note ? `<div class="order-note">📝 Note: ${esc(o.note)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
   }
 
   function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
