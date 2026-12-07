@@ -94,7 +94,12 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .ref-code-box { background: #f0fdfa; border: 1.5px dashed var(--primary); border-radius: 12px; padding: 12px; text-align: center; margin: 10px 0; }
     .ref-code-box b { font-size: 1.25rem; color: var(--primary-dark); letter-spacing: 1px; display: block; margin-top: 4px; }
-    .coupon-row { display: flex; gap: 8px; margin-top: 8px; }
+    .coupon-header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 4px; }
+    .coupon-header-row label { margin: 0; }
+    .coupon-tags-inline { display: flex; gap: 5px; flex-wrap: wrap; }
+    .coupon-code-chip { background: #f0fdfa; border: 1px solid #5eead4; color: #115e59; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; cursor: pointer; }
+    .coupon-code-chip:hover { background: #ccfbf1; }
+    .coupon-row { display: flex; gap: 8px; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -299,9 +304,12 @@
     </div>
     <div id="cartLines" style="margin-top:10px;"></div>
 
-    <label>🎟️ Coupon Code (ಐಚ್ಛಿಕ: FRESH25 / FIRST50)</label>
+    <div class="coupon-header-row">
+      <label>🎟️ Coupon Code (ಐಚ್ಛಿಕ)</label>
+      <div class="coupon-tags-inline" id="availableCouponChips"></div>
+    </div>
     <div class="coupon-row">
-      <input type="text" id="couponCodeInput" placeholder="ಉದಾ: FRESH25">
+      <input type="text" id="couponCodeInput" placeholder="Coupon Code ಟೈಪ್ ಮಾಡಿ">
       <button type="button" class="btn btn-sm btn-accent" onclick="applyCouponCode()">Apply</button>
     </div>
     <small id="couponStatusMsg" style="color:var(--success); font-weight:700; display:block; margin-top:4px;"></small>
@@ -344,6 +352,7 @@
   const RTDB_BASE = "https://hudkoreels-22c3d-default-rtdb.firebaseio.com/kundafresh_rtdb";
   const ORDERS_KEY = "kundafresh_pro_orders_v1";
   const CATALOG_KEY = "kundafresh_pro_catalog_v2";
+  const COUPONS_KEY = "kundafresh_master_coupons_v1";
   const ADS_KEY = "kundafresh_media_ads_v1";
   const AD_INQ_KEY = "kundafresh_ad_inquiries_v1";
   const REFER_EARN_KEY = "kundafresh_refer_earnings_v1";
@@ -354,6 +363,11 @@
   const SHOPS_KEY = "kundafresh_master_shops_v1";
   const SHOP_STATUS_KEY = "kundafresh_shop_status_v1";
   const CATS_KEY = "kundafresh_master_cats_v1";
+
+  const DEFAULT_COUPONS = [
+    { id: "cpn_fresh25", code: "FRESH25", type: "flat", value: 25, minOrder: 0, active: true },
+    { id: "cpn_first50", code: "FIRST50", type: "flat", value: 50, minOrder: 0, active: true }
+  ];
 
   const DEFAULT_ZONES = ["Bagvadi - Hemmadi - Noojadi - Haklady", "Kundapura - Koteshwara - Tekkatte"];
   const DEFAULT_SHOPS = [
@@ -737,9 +751,10 @@
   }
 
   async function pullCloudData() {
-    const [cloudOrders, cloudCatalog, cloudAds, cloudInq, cloudRef, cloudWd, cloudConfig, cloudZones, cloudShops, cloudShopStatus, cloudCats] = await Promise.all([
+    const [cloudOrders, cloudCatalog, cloudCoupons, cloudAds, cloudInq, cloudRef, cloudWd, cloudConfig, cloudZones, cloudShops, cloudShopStatus, cloudCats] = await Promise.all([
       rtdbGet("orders"),
       rtdbGet("catalog"),
+      rtdbGet("coupons"),
       rtdbGet("ads"),
       rtdbGet("ad_inquiries"),
       rtdbGet("refer_earnings"),
@@ -752,6 +767,7 @@
     ]);
     if (Array.isArray(cloudOrders)) localStorage.setItem(ORDERS_KEY, JSON.stringify(cloudOrders));
     if (Array.isArray(cloudCatalog) && cloudCatalog.length) localStorage.setItem(CATALOG_KEY, JSON.stringify(cloudCatalog));
+    if (Array.isArray(cloudCoupons)) localStorage.setItem(COUPONS_KEY, JSON.stringify(cloudCoupons));
     if (Array.isArray(cloudAds)) localStorage.setItem(ADS_KEY, JSON.stringify(cloudAds));
     if (Array.isArray(cloudInq)) localStorage.setItem(AD_INQ_KEY, JSON.stringify(cloudInq));
     if (Array.isArray(cloudRef)) localStorage.setItem(REFER_EARN_KEY, JSON.stringify(cloudRef));
@@ -774,6 +790,10 @@
       renderEarningsAndWithdraws();
     }
     if (document.getElementById("cartModal").classList.contains("open") && cart.length) {
+      renderAvailableCouponChips();
+      if (appliedCouponCode) {
+        revalidateAppliedCoupon(false);
+      }
       renderCartModal();
       syncCartBar();
     }
@@ -881,6 +901,36 @@
 
   function getConfig() {
     try { return JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}"); } catch (e) { return {}; }
+  }
+
+  function getCouponsList() {
+    const raw = localStorage.getItem(COUPONS_KEY);
+    if (!raw) return [...DEFAULT_COUPONS];
+    try {
+      const a = JSON.parse(raw);
+      return Array.isArray(a) ? a.filter(Boolean) : [...DEFAULT_COUPONS];
+    } catch (e) { return [...DEFAULT_COUPONS]; }
+  }
+
+  function fillCouponCode(code) {
+    const inp = document.getElementById("couponCodeInput");
+    if (!inp) return;
+    inp.value = String(code || "").toUpperCase();
+    inp.focus();
+  }
+
+  function renderAvailableCouponChips() {
+    const box = document.getElementById("availableCouponChips");
+    if (!box) return;
+    const activeCoupons = getCouponsList().filter(c => c && c.active !== false && c.code);
+    if (!activeCoupons.length) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = activeCoupons.map(c => {
+      const code = String(c.code || "").toUpperCase();
+      return `<button type="button" class="coupon-code-chip" onclick="fillCouponCode('${escAttr(code)}')">${esc(code)}</button>`;
+    }).join("");
   }
 
   function renderHeaderTimeLine() {
@@ -1149,34 +1199,96 @@
       unitPrice,
       qty: 1
     });
+    if (appliedCouponCode) revalidateAppliedCoupon(false);
     syncCartBar();
     toast(`${p.name} ಸೇರಿಸಲಾಗಿದೆ!`);
+  }
+
+  function computeCouponDiscountAmount(coupon, itemsTotal) {
+    if (!coupon || itemsTotal <= 0) return 0;
+    const minOrder = Number(coupon.minOrder || 0);
+    if (minOrder > 0 && itemsTotal < minOrder) return -1;
+    const val = Number(coupon.value || 0);
+    if (val <= 0) return 0;
+    if (coupon.type === "percent") {
+      return Math.min(itemsTotal, Math.round((itemsTotal * val) / 100));
+    }
+    return Math.min(itemsTotal, Math.round(val));
+  }
+
+  function revalidateAppliedCoupon(showToastIfRemoved = true) {
+    if (!appliedCouponCode) return;
+    const itemsTotal = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+    const matched = getCouponsList().find(c => c && String(c.code || "").toUpperCase() === appliedCouponCode);
+    const statusEl = document.getElementById("couponStatusMsg");
+
+    if (!itemsTotal || !matched || matched.active === false) {
+      appliedDiscount = 0;
+      appliedCouponCode = "";
+      if (statusEl) statusEl.textContent = "";
+      if (showToastIfRemoved) toast("ಈ Coupon ಸದ್ಯಕ್ಕೆ Active ಇಲ್ಲ.");
+      return;
+    }
+
+    const disc = computeCouponDiscountAmount(matched, itemsTotal);
+    if (disc < 0) {
+      appliedDiscount = 0;
+      if (statusEl) statusEl.textContent = `⚠️ Min order ₹${Number(matched.minOrder || 0)} ಅಗತ್ಯವಿದೆ`;
+      return;
+    }
+
+    appliedDiscount = disc;
+    if (statusEl) statusEl.textContent = `✓ Coupon ${appliedCouponCode} Applied (₹${appliedDiscount} OFF)`;
   }
 
   function applyCouponCode() {
     const code = (document.getElementById("couponCodeInput").value || "").trim().toUpperCase();
     const itemsTotal = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+    const statusEl = document.getElementById("couponStatusMsg");
+
     if (!itemsTotal) { toast("ಮೊದಲು Cart ಗೆ ಐಟಂ ಸೇರಿಸಿ."); return; }
-    if (code === "FRESH25") {
-      appliedDiscount = Math.min(25, itemsTotal);
-      appliedCouponCode = code;
-      document.getElementById("couponStatusMsg").textContent = `✓ Coupon ${code} Applied (₹${appliedDiscount} OFF)`;
-      renderCartModal();
-      syncCartBar();
-      toast("₹25 Coupon ರಿಯಾಯಿತಿ ಅನ್ವಯವಾಗಿದೆ!");
-    } else if (code === "FIRST50") {
-      appliedDiscount = Math.min(50, itemsTotal);
-      appliedCouponCode = code;
-      document.getElementById("couponStatusMsg").textContent = `✓ Coupon ${code} Applied (₹${appliedDiscount} OFF)`;
-      renderCartModal();
-      syncCartBar();
-      toast("₹50 Coupon ರಿಯಾಯಿತಿ ಅನ್ವಯವಾಗಿದೆ!");
-    } else {
+    if (!code) { toast("Coupon Code ನಮೂದಿಸಿ."); return; }
+
+    const coupons = getCouponsList();
+    const matched = coupons.find(c => c && String(c.code || "").toUpperCase() === code);
+
+    if (!matched) {
       appliedDiscount = 0;
       appliedCouponCode = "";
-      document.getElementById("couponStatusMsg").textContent = "";
-      toast("ಸರಿಯಾದ Coupon Code ಬಳಸಿ (FRESH25 ಅಥವಾ FIRST50).");
+      if (statusEl) statusEl.textContent = "";
+      toast("ಮಾನ್ಯವಾದ Coupon Code ಅಲ್ಲ.");
+      renderCartModal();
+      syncCartBar();
+      return;
     }
+
+    if (matched.active === false) {
+      appliedDiscount = 0;
+      appliedCouponCode = "";
+      if (statusEl) statusEl.textContent = "";
+      toast(`Coupon ${code} ಸದ್ಯಕ್ಕೆ Pause ಆಗಿದೆ.`);
+      renderCartModal();
+      syncCartBar();
+      return;
+    }
+
+    const disc = computeCouponDiscountAmount(matched, itemsTotal);
+    if (disc < 0) {
+      appliedDiscount = 0;
+      appliedCouponCode = "";
+      if (statusEl) statusEl.textContent = "";
+      toast(`ಈ Coupon ಬಳಸಲು ಕನಿಷ್ಠ ಆರ್ಡರ್ ಮೊತ್ತ ₹${Number(matched.minOrder || 0)} ಇರಬೇಕು.`);
+      renderCartModal();
+      syncCartBar();
+      return;
+    }
+
+    appliedDiscount = disc;
+    appliedCouponCode = code;
+    if (statusEl) statusEl.textContent = `✓ Coupon ${code} Applied (₹${appliedDiscount} OFF)`;
+    renderCartModal();
+    syncCartBar();
+    toast(`₹${appliedDiscount} Coupon ರಿಯಾಯಿತಿ ಅನ್ವಯವಾಗಿದೆ!`);
   }
 
   function getTotals() {
@@ -1236,6 +1348,8 @@
     if (prof.name && !document.getElementById("cName").value) document.getElementById("cName").value = prof.name;
     if (prof.phone && !document.getElementById("cPhone").value) document.getElementById("cPhone").value = prof.phone;
     if (prof.addr && !document.getElementById("cAddr").value) document.getElementById("cAddr").value = prof.addr;
+    renderAvailableCouponChips();
+    if (appliedCouponCode) revalidateAppliedCoupon(false);
     renderCartModal();
     openModal("cartModal");
   }
@@ -1249,7 +1363,7 @@
       return `
         <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #f1f5f9;">
           <div><b>${esc(i.name)}</b> (${meta}) ×${i.qty}</div>
-          <b>₹${i.unitPrice * i.qty} <button type="button" class="btn btn-sm btn-danger" onclick="cart.splice(${idx},1); syncCartBar(); renderCartModal();">✕</button></b>
+          <b>₹${i.unitPrice * i.qty} <button type="button" class="btn btn-sm btn-danger" onclick="cart.splice(${idx},1); revalidateAppliedCoupon(false); syncCartBar(); renderCartModal();">✕</button></b>
         </div>
       `;
     }).join("");
