@@ -157,7 +157,6 @@
       <button type="button" class="acc-tab" id="atab-share" onclick="switchAccountTab('share')">📤 Share & Help</button>
     </div>
 
-    <!-- 1. User Profile with Real Location & Security PIN -->
     <div id="apane-profile">
       <div class="grid-2">
         <div>
@@ -194,12 +193,10 @@
       <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="saveUserProfile()">💾 Save Secure Profile</button>
     </div>
 
-    <!-- 2. Order History -->
     <div id="apane-orders" style="display:none;">
       <div id="myOrdersHistoryBox"></div>
     </div>
 
-    <!-- 3. Earnings (Ad Commission + Refer Earn) & Withdraw -->
     <div id="apane-earnings" style="display:none;">
       <div class="wallet-box">
         <small>Total Available Earnings (Ad + Delivered Refer Bonus)</small>
@@ -237,11 +234,9 @@
       </div>
 
       <button type="button" class="btn btn-purple" style="width:100%; margin-top:12px;" onclick="submitWithdrawRequest()">💸 Request Withdraw</button>
-
       <div id="myWithdrawListBox" style="margin-top:12px;"></div>
     </div>
 
-    <!-- 4. Refer & Earn (₹25 per Delivered Friend Order) -->
     <div id="apane-refer" style="display:none;">
       <div class="card" style="background:#f0fdfa; border-color:#99f6e4; margin-bottom:10px;">
         <h4 style="font-size:1rem; color:var(--primary-dark);">🎁 ಸ್ನೇಹಿತರನ್ನು ರೆಫರ್ ಮಾಡಿ — ಪ್ರತಿ Delivered ಆರ್ಡರ್‌ಗೆ ₹25!</h4>
@@ -267,7 +262,6 @@
       </div>
     </div>
 
-    <!-- 5. Share App & Help -->
     <div id="apane-share" style="display:none;">
       <div class="card" style="background:#f0fdfa; border-color:#99f6e4; text-align:center; margin-bottom:10px;">
         <h4 style="font-size:1rem; color:var(--primary-dark); margin-bottom:6px;">🐟 KundaFresh ಆ್ಯಪ್ ಶೇರ್ ಮಾಡಿ</h4>
@@ -429,16 +423,34 @@
     { id: "m_ad_2", type: "video", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", fee: 2000, durationSec: 6, active: true }
   ];
 
+  const Z1 = "Bagvadi - Hemmadi - Noojadi - Haklady";
+  const Z2 = "Kundapura - Koteshwara - Tekkatte";
+
   const DEFAULT_CATALOG = [
-    { id: "z1_f1", zone: "Bagvadi - Hemmadi - Noojadi - Haklady", shopId: "SHOP_FISH_Z1", cat: "fish", name: "ಬಂಗುಡೆ (Bangude)", pricePer500g: 120, inStock: true, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=75" },
-    { id: "z1_f2", zone: "Bagvadi - Hemmadi - Noojadi - Haklady", shopId: "SHOP_FISH_Z1", cat: "fish", name: "ಅಂಜಲ್ (Anjal / Seer)", pricePer500g: 480, inStock: true, img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=300&q=75" },
-    { id: "z1_c1", zone: "Bagvadi - Hemmadi - Noojadi - Haklady", shopId: "SHOP_CHICKEN_Z1", cat: "chicken", name: "ಬ್ರಾಯ್ಲರ್ ಚಿಕನ್ (Broiler)", pricePer500g: 115, inStock: true, img: "https://images.unsplash.com/photo-1604503468506-a8da13d82571?auto=format&fit=crop&w=300&q=75" },
-    { id: "z2_f1", zone: "Kundapura - Koteshwara - Tekkatte", shopId: "SHOP_FISH_Z2", cat: "fish", name: "ಬಂಗುಡೆ (Bangude)", pricePer500g: 125, inStock: true, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=75" },
-    { id: "z2_c1", zone: "Kundapura - Koteshwara - Tekkatte", shopId: "SHOP_CHICKEN_Z2", cat: "chicken", name: "ನಾಟಿ ಚಿಕನ್ (Country Chicken)", pricePer500g: 220, inStock: true, img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=300&q=75" }
+    { id: "z1_f1", zone: Z1, shopId: "SHOP_FISH_Z1", cat: "fish", name: "ಬಂಗುಡೆ (Bangude)", pricePer500g: 120, inStock: true, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_f2", zone: Z1, shopId: "SHOP_FISH_Z1", cat: "fish", name: "ಅಂಜಲ್ (Anjal / Seer)", pricePer500g: 480, inStock: true, img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_c1", zone: Z1, shopId: "SHOP_CHICKEN_Z1", cat: "chicken", name: "ಬ್ರಾಯ್ಲರ್ ಚಿಕನ್ (Broiler)", pricePer500g: 115, inStock: true, img: "https://images.unsplash.com/photo-1604503468506-a8da13d82571?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_g1", zone: Z1, shopId: "SHOP_GROCERY_Z1", cat: "grocery", name: "ಕುಚಲಕ್ಕಿ (Boiled Rice)", pricePer500g: 35, inStock: true, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_fr1", zone: Z1, shopId: "SHOP_FRUITS_Z1", cat: "fruits", name: "ಬಾಳೆಹಣ್ಣು (Banana)", pricePer500g: 40, inStock: true, img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_m1", zone: Z1, shopId: "SHOP_MASALA_Z1", cat: "masala", name: "ಬ್ಯಾಡಗಿ ಮೆಣಸಿನ ಹುಡಿ (Chilli Powder)", pricePer500g: 180, inStock: true, img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_d1", zone: Z1, shopId: "SHOP_DAIRY_Z1", cat: "dairy", name: "ತಾಜಾ ಹಾಲು (Fresh Milk)", pricePer500g: 28, inStock: true, img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_h1", zone: Z1, shopId: "SHOP_HOME_Z1", cat: "home_products", name: "ಮನೆ ಮಾವಿನ ಉಪ್ಪಿನಕಾಯಿ (Mango Pickle)", pricePer500g: 110, inStock: true, img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=75" },
+    { id: "z1_e1", zone: Z1, shopId: "SHOP_ELE_Z1", cat: "electric", name: "ಫ್ಯಾನ್ / ಲೈಟ್ / ಸ್ವಿಚ್ ರಿಪೇರಿ", pricePer500g: 120, inStock: true, img: "" },
+    { id: "z1_p1", zone: Z1, shopId: "SHOP_PLUMB_Z1", cat: "plumbing", name: "ಟ್ಯಾಪ್ / ಪೈಪ್ / ಸಿಂಕ್ ರಿಪೇರಿ", pricePer500g: 130, inStock: true, img: "" },
+    { id: "z1_cl1", zone: Z1, shopId: "SHOP_CLIMB_Z1", cat: "climber", name: "ತೆಂಗಿನ ಮರ ಹತ್ತುವುದು & ಕೊಯ್ಲು", pricePer500g: 150, inStock: true, img: "" },
+    { id: "z1_gc1", zone: Z1, shopId: "SHOP_GRASS_Z1", cat: "grass_cutting", name: "ತೋಟ / ಅಂಗಳ ಹುಲ್ಲು ಕತ್ತರಿಸುವುದು", pricePer500g: 250, inStock: true, img: "" },
+    { id: "z1_med1", zone: Z1, shopId: "SHOP_MED_Z1", cat: "medical", name: "ಮನೆಗೆ ಅಗತ್ಯ ಮೆಡಿಕಲ್ / ಫಸ್ಟ್ ಏಡ್ ಕಿಟ್", pricePer500g: 150, inStock: true, img: "" },
+
+    { id: "z2_f1", zone: Z2, shopId: "SHOP_FISH_Z2", cat: "fish", name: "ಬಂಗುಡೆ (Bangude)", pricePer500g: 125, inStock: true, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=75" },
+    { id: "z2_c1", zone: Z2, shopId: "SHOP_CHICKEN_Z2", cat: "chicken", name: "ನಾಟಿ ಚಿಕನ್ (Country Chicken)", pricePer500g: 220, inStock: true, img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=300&q=75" },
+    { id: "z2_e1", zone: Z2, shopId: "SHOP_ELE_Z2", cat: "electric", name: "ಫ್ಯಾನ್ / ಲೈಟ್ / ಸ್ವಿಚ್ ರಿಪೇರಿ", pricePer500g: 120, inStock: true, img: "" },
+    { id: "z2_p1", zone: Z2, shopId: "SHOP_PLUMB_Z2", cat: "plumbing", name: "ಟ್ಯಾಪ್ / ಪೈಪ್ / ಸಿಂಕ್ ರಿಪೇರಿ", pricePer500g: 130, inStock: true, img: "" },
+    { id: "z2_cl1", zone: Z2, shopId: "SHOP_CLIMB_Z2", cat: "climber", name: "ತೆಂಗಿನ ಮರ ಹತ್ತುವುದು & ಕೊಯ್ಲು", pricePer500g: 150, inStock: true, img: "" },
+    { id: "z2_gc1", zone: Z2, shopId: "SHOP_GRASS_Z2", cat: "grass_cutting", name: "ತೋಟ / ಅಂಗಳ ಹುಲ್ಲು ಕತ್ತರಿಸುವುದು", pricePer500g: 250, inStock: true, img: "" }
   ];
 
   const WEIGHT_CATS = ["fish", "chicken", "grocery", "fruits", "masala"];
-  const PACKET_CATS = ["dairy", "home_products"];
+  const PACKET_CATS = ["dairy", "home_products", "medical"];
   const SERVICE_CATS = ["electric", "plumbing", "climber", "grass_cutting"];
 
   function normalizeCatsList(rawCats) {
@@ -465,9 +477,9 @@
   }
 
   function inferItemCategory(item) {
-    const rawCat = String(item?.cat || "").toLowerCase();
+    const rawCat = String(item?.cat || "").toLowerCase().trim();
     const nm = String(item?.name || "").toLowerCase();
-    if (rawCat === "electric" || rawCat === "plumbing" || rawCat === "climber" || rawCat === "grass_cutting") {
+    if (rawCat === "electric" || rawCat === "plumbing" || rawCat === "climber" || rawCat === "grass_cutting" || rawCat === "medical") {
       if (rawCat === "electric" && /(tap|basin|sink|flush|pipe|plumb|tank\s*clean)/i.test(nm)) {
         return "plumbing";
       }
@@ -476,7 +488,31 @@
     if (rawCat === "electric_plumb") {
       return /(tap|basin|sink|flush|pipe|plumb|tank\s*clean)/i.test(nm) ? "plumbing" : "electric";
     }
+    if (rawCat.includes("climb") || rawCat.includes("tree")) return "climber";
+    if (rawCat.includes("grass")) return "grass_cutting";
+    if (rawCat.includes("plumb")) return "plumbing";
+    if (rawCat.includes("elec")) return "electric";
+    if (rawCat.includes("chick")) return "chicken";
+    if (rawCat.includes("fish")) return "fish";
+    if (rawCat.includes("groc")) return "grocery";
+    if (rawCat.includes("fruit")) return "fruits";
+    if (rawCat.includes("masala")) return "masala";
+    if (rawCat.includes("dairy") || rawCat.includes("milk")) return "dairy";
+    if (rawCat.includes("home")) return "home_products";
+    if (rawCat.includes("med")) return "medical";
     return rawCat || "fish";
+  }
+
+  function normZoneKey(z) {
+    return String(z || "").toLowerCase().replace(/[^a-z0-9\u0c80-\u0cff]/g, "");
+  }
+
+  function isZoneMatch(itemZone, selectedZone) {
+    if (!selectedZone) return true;
+    if (String(itemZone || "").trim() === String(selectedZone || "").trim()) return true;
+    const a = normZoneKey(itemZone);
+    const b = normZoneKey(selectedZone);
+    return Boolean(a && b && (a === b || a.includes(b) || b.includes(a)));
   }
 
   function getBillingType(cat) {
@@ -579,12 +615,8 @@
         const cartAddrEl = document.getElementById("cAddr");
         const liveAddrText = reverseAddr || `Live GPS Location (${lat}, ${lng}) — ${mapsUrl}`;
 
-        if (target === "profile" && profAddrEl) {
-          profAddrEl.value = liveAddrText;
-        }
-        if (target === "cart" && cartAddrEl) {
-          cartAddrEl.value = liveAddrText;
-        }
+        if (target === "profile" && profAddrEl) profAddrEl.value = liveAddrText;
+        if (target === "cart" && cartAddrEl) cartAddrEl.value = liveAddrText;
 
         renderLocationSummaryUI(currentGeoLocation);
         toast("📍 Live GPS ವಿಳಾಸ ಮತ್ತು Map ಲಿಂಕ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
@@ -680,7 +712,6 @@
     await rtdbPut("refer_earnings", arr);
   }
 
-  // Syncs referral bonus status with order status: bonus unlocks ONLY when friend's order is Delivered/Completed
   async function syncReferralsWithOrders() {
     const orders = getOrders();
     const refs = getReferEarningsList();
@@ -852,14 +883,14 @@
     const available = Math.max(0, totalEarned - pending - paid);
 
     if (amt <= 0) { toast("ಸರಿಯಾದ Withdraw ಮೊತ್ತ (₹) ಹಾಕಿ."); return; }
-    if (amt > available) { toast(`ನಿಮ್ಮಲ್ಲಿ ಲಭ್ಯವಿರುವ ಹಣ ₹${available} ಮಾತ್ರ (Delivered ಆರ್ಡರ್‌ಗಳ ಬೋನಸ್ ಮಾತ್ರ withdraw ಮಾಡಬಹುದು).`); return; }
+    if (amt > available) { toast(`ನಿಮ್ಮಲ್ಲಿ ಲಭ್ಯವಿರುವ ಹಣ ₹${available} ಮಾತ್ರ.`); return; }
 
     let destSummary = "";
     let details = {};
 
     if (method === "UPI") {
       const upiId = (document.getElementById("wdUpiId").value || "").trim();
-      if (!upiId || !upiId.includes("@")) { toast("ಸರಿಯಾದ UPI ID ನಮೂದಿಸಿ (ಉದಾ: name@okicici)."); return; }
+      if (!upiId || !upiId.includes("@")) { toast("ಸರಿಯಾದ UPI ID ನಮೂದಿಸಿ."); return; }
       destSummary = `UPI: ${upiId}`;
       details = { upiId };
     } else {
@@ -942,6 +973,30 @@
     } catch (e) { return null; }
   }
 
+  function mergeCatalogWithDefaults(cloudCatalog) {
+    const rawArr = Array.isArray(cloudCatalog)
+      ? cloudCatalog.filter(Boolean)
+      : (cloudCatalog && typeof cloudCatalog === "object" ? Object.values(cloudCatalog).filter(Boolean) : []);
+
+    const normalizedCloud = rawArr.map(it => ({
+      ...it,
+      id: it.id || ("cl_" + Math.random().toString(36).slice(2, 8)),
+      zone: it.zone || Z1,
+      cat: inferItemCategory(it),
+      pricePer500g: Number(it.pricePer500g ?? it.price ?? 100),
+      inStock: it.inStock !== false
+    }));
+
+    const merged = [...normalizedCloud];
+    DEFAULT_CATALOG.forEach(defItem => {
+      const existsInCat = merged.some(x => x && x.cat === defItem.cat);
+      if (!existsInCat) {
+        merged.push({ ...defItem });
+      }
+    });
+    return merged;
+  }
+
   async function pullCloudData() {
     const [cloudOrders, cloudCatalog, cloudCoupons, cloudAds, cloudInq, cloudRef, cloudUserWd, cloudLegacyWd, cloudConfig, cloudZones, cloudCats] = await Promise.all([
       rtdbGet("orders"),
@@ -957,9 +1012,12 @@
       rtdbGet("cats")
     ]);
     if (Array.isArray(cloudOrders)) localStorage.setItem(ORDERS_KEY, JSON.stringify(cloudOrders));
-    if (Array.isArray(cloudCatalog) && cloudCatalog.length) localStorage.setItem(CATALOG_KEY, JSON.stringify(cloudCatalog));
-    if (Array.isArray(cloudCoupons)) localStorage.setItem(COUPONS_KEY, JSON.stringify(cloudCoupons));
-    if (Array.isArray(cloudAds)) localStorage.setItem(ADS_KEY, JSON.stringify(cloudAds));
+
+    const safeCatalog = mergeCatalogWithDefaults(cloudCatalog);
+    localStorage.setItem(CATALOG_KEY, JSON.stringify(safeCatalog));
+
+    if (Array.isArray(cloudCoupons) && cloudCoupons.length) localStorage.setItem(COUPONS_KEY, JSON.stringify(cloudCoupons));
+    if (Array.isArray(cloudAds) && cloudAds.length) localStorage.setItem(ADS_KEY, JSON.stringify(cloudAds));
     if (Array.isArray(cloudInq)) localStorage.setItem(AD_INQ_KEY, JSON.stringify(cloudInq));
     if (Array.isArray(cloudRef)) localStorage.setItem(REFER_EARN_KEY, JSON.stringify(cloudRef));
 
@@ -986,9 +1044,7 @@
     }
     if (document.getElementById("cartModal").classList.contains("open") && cart.length) {
       renderAvailableCouponChips();
-      if (appliedCouponCode) {
-        revalidateAppliedCoupon(false);
-      }
+      if (appliedCouponCode) revalidateAppliedCoupon(false);
       renderCartModal();
       syncCartBar();
     }
@@ -1045,7 +1101,8 @@
       electric: "⚡ Electric Work — ಸೇವೆಗಳ ಪಟ್ಟಿ ಮತ್ತು ದರ",
       plumbing: "🚰 Plumbing Work — ಸೇವೆಗಳ ಪಟ್ಟಿ ಮತ್ತು ದರ",
       climber: "🌴 Tree Climber — ಮರ ಹತ್ತುವ ಸೇವೆ",
-      grass_cutting: "🌿 Grass Cutting — ಹುಲ್ಲು ಕತ್ತರಿಸುವ ಸೇವೆ"
+      grass_cutting: "🌿 Grass Cutting — ಹುಲ್ಲು ಕತ್ತರಿಸುವ ಸೇವೆ",
+      medical: "💊 Medical — ಅಗತ್ಯ ಸಾಮಗ್ರಿಗಳು"
     };
     document.getElementById("catHeading").textContent = titles[key] || label;
     renderCatalog();
@@ -1101,10 +1158,7 @@
     const box = document.getElementById("availableCouponChips");
     if (!box) return;
     const activeCoupons = getCouponsList().filter(c => c && c.active !== false && c.code);
-    if (!activeCoupons.length) {
-      box.innerHTML = "";
-      return;
-    }
+    if (!activeCoupons.length) { box.innerHTML = ""; return; }
     box.innerHTML = activeCoupons.map(c => {
       const code = String(c.code || "").toUpperCase();
       return `<button type="button" class="coupon-code-chip" onclick="fillCouponCode('${escAttr(code)}')">${esc(code)}</button>`;
@@ -1209,7 +1263,7 @@
     try {
       const a = JSON.parse(raw);
       if (!Array.isArray(a) || !a.length) return [...DEFAULT_CATALOG];
-      return a.map(it => ({ ...it, cat: inferItemCategory(it) }));
+      return mergeCatalogWithDefaults(a);
     } catch (e) { return [...DEFAULT_CATALOG]; }
   }
   function getOrders() {
@@ -1245,16 +1299,24 @@
   function renderCatalog() {
     const zone = document.getElementById("zoneSelect").value;
     const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const allItems = getCatalog();
 
-    const items = getCatalog().filter(p => {
-      if (p.zone !== zone || p.cat !== currentCat) return false;
+    // 1. Strict zone + category match
+    let items = allItems.filter(p => {
+      if (p.cat !== currentCat) return false;
+      if (!isZoneMatch(p.zone, zone)) return false;
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
     });
 
+    // 2. If zone name in Firebase/dropdown differs slightly, fallback to category items across zones
+    if (!items.length && !q) {
+      items = allItems.filter(p => p.cat === currentCat);
+    }
+
     const box = document.getElementById("catalogList");
     if (!items.length) {
-      box.innerHTML = "<div class='card'>ಈ ಝೋನ್ ಮತ್ತು ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಐಟಂ / ಸೇವೆ ಸೇರಿಸಲಾಗಿಲ್ಲ.</div>";
+      box.innerHTML = "<div class='card'>ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಐಟಂ / ಸೇವೆ ಸೇರಿಸಲಾಗಿಲ್ಲ.</div>";
       return;
     }
 
@@ -1638,10 +1700,7 @@
     }
 
     const t = getTotals();
-    if (t.grandTotal <= 0) {
-      toast("Cart ಮೊತ್ತ ಶೂನ್ಯವಾಗಿದೆ.");
-      return;
-    }
+    if (t.grandTotal <= 0) { toast("Cart ಮೊತ್ತ ಶೂನ್ಯವಾಗಿದೆ."); return; }
 
     const custPayload = { name, phone, house, addr, referrerCode, note, location: loc };
 
@@ -1674,17 +1733,13 @@
         );
       },
       modal: {
-        ondismiss: function () {
-          toast("Online Payment ರದ್ದಾಗಿದೆ. COD ಆಯ್ಕೆ ಮಾಡಬಹುದು.");
-        }
+        ondismiss: function () { toast("Online Payment ರದ್ದಾಗಿದೆ. COD ಆಯ್ಕೆ ಮಾಡಬಹುದು."); }
       }
     };
 
     try {
       const rzp = new window.Razorpay(options);
-      rzp.on("payment.failed", function () {
-        toast("Payment ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ COD ಬಳಸಿ.");
-      });
+      rzp.on("payment.failed", function () { toast("Payment ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ COD ಬಳಸಿ."); });
       rzp.open();
     } catch (e) {
       toast("Razorpay ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.");
