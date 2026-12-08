@@ -243,7 +243,7 @@
         </div>
       </div>
 
-      <button type="button" class="btn btn-purple" style="width:100%; margin-top:12px;" onclick="submitWithdrawRequest()">💸 Request Withdraw</button>
+      <button type="button" class="btn btn-purple" style="width:100%; margin-top:12px;" onclick="submitWithdrawRequest()">💸 Request Withdraw (Send to WhatsApp)</button>
       <div id="myWithdrawListBox" style="margin-top:12px;"></div>
     </div>
 
@@ -284,8 +284,8 @@
       <div class="card" style="text-align:center; margin-bottom:0;">
         <h4 style="font-size:0.95rem; margin-bottom:6px;">📞 Help & Support</h4>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <a class="btn btn-sm btn-success" href="https://wa.me/919876543210?text=%F0%9F%9B%8D%EF%B8%8F%20KundaOne%20Support" target="_blank" rel="noopener noreferrer">💬 WhatsApp Help</a>
-          <a class="btn btn-sm btn-blue" href="tel:9876543210">📞 Call Support</a>
+          <a class="btn btn-sm btn-success" href="https://wa.me/919108151310?text=%F0%9F%9B%8D%EF%B8%8F%20KundaOne%20Support" target="_blank" rel="noopener noreferrer">💬 WhatsApp Help</a>
+          <a class="btn btn-sm btn-blue" href="tel:9108151310">📞 Call Support</a>
         </div>
       </div>
     </div>
@@ -298,7 +298,7 @@
       <h3>📢 Ad ತಂದುಕೊಡಿ — Commission ಪಡೆಯಿರಿ!</h3>
       <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('adInquiryModal')">✕</button>
     </div>
-    <label>ಜಾಹೀರಾತು ತಂದ ನಿಮ್ಮ ಹೆಸರು / ಮೊಬೈಲ್ (Earnings ಗೆ) *</label>
+    <label>ಜಾಹೀರಾತು ತಂದ ನಿಮ್ಮ ಹೆಸರು / ಮೊಬೈಲ್ (Commission ಗೆ) *</label>
     <input type="text" id="inqRefUser" placeholder="ಉದಾ: ಕಿರಣ್ - 9845012345">
     <label>ಅಂಗಡಿ / ಬ್ಯುಸಿನೆಸ್ ಹೆಸರು *</label>
     <input type="text" id="inqBizName" placeholder="ಉದಾ: ಕುಂದಾಪುರ ಜ್ಯುವೆಲರಿ">
@@ -306,7 +306,7 @@
     <input type="text" id="inqOfferText" placeholder="ಉದಾ: Image/Video Ad - 15 ದಿನ">
     <label>ಬ್ಯುಸಿನೆಸ್ ಸಂಪರ್ಕ ಮೊಬೈಲ್ ನಂಬರ್ *</label>
     <input type="tel" id="inqPhone" maxlength="10" placeholder="9876543210">
-    <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="submitAdInquiry()">✅ Submit Ad & Add Commission</button>
+    <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="submitAdInquiry()">✅ Submit & Send to WhatsApp</button>
   </div>
 </div>
 
@@ -379,6 +379,7 @@
 </div>
 
 <script>
+  const ADMIN_WHATSAPP_NUMBER = "919108151310";
   const RAZORPAY_ACCOUNT_ID = "acc_T2ahvqX7PIBkZU";
   const RAZORPAY_MERCHANT_ID = "T2ahvqX7PIBkZU";
   const RAZORPAY_API_KEY_ID = "rzp_live_U8Q4r9KgFVCz3F";
@@ -483,8 +484,21 @@
     return /^https?:\/\//i.test(String(u || "").trim());
   }
 
+  function openWhatsAppDirect(text) {
+    const url = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   function generateDeliveryOtp() {
     return String(Math.floor(1000 + Math.random() * 9000));
+  }
+
+  function getOrderOtp(order) {
+    if (order && order.deliveryOtp) return String(order.deliveryOtp).trim();
+    const idDigits = String(order?.id || "").replace(/\D/g, "");
+    if (idDigits.length >= 4) return idDigits.slice(-4);
+    const seed = Array.from(String(order?.id || "1000")).reduce((s, ch) => s + ch.charCodeAt(0), 0);
+    return String(1000 + (seed % 9000));
   }
 
   function computeZoneDistanceKm(zone, coords) {
@@ -623,9 +637,9 @@
 
   async function pullCustomerCloud() {
     if (isUserTyping()) return;
-    const [orders, catalog, coupons, ads, zones, cats, config, refEarn, userWd] = await Promise.all([
+    const [orders, catalog, coupons, ads, zones, cats, config, refEarn] = await Promise.all([
       rtdbGet("orders"), rtdbGet("catalog"), rtdbGet("coupons"), rtdbGet("ads"),
-      rtdbGet("zones"), rtdbGet("cats"), rtdbGet("config"), rtdbGet("refer_earnings"), rtdbGet("user_withdraws")
+      rtdbGet("zones"), rtdbGet("cats"), rtdbGet("config"), rtdbGet("refer_earnings")
     ]);
     if (Array.isArray(orders)) localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
     if (Array.isArray(catalog) && catalog.length) {
@@ -642,11 +656,10 @@
     }
     if (config && typeof config === "object") localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
     if (Array.isArray(refEarn)) localStorage.setItem(REFER_EARN_KEY, JSON.stringify(refEarn));
-    if (Array.isArray(userWd)) localStorage.setItem(WITHDRAW_KEY, JSON.stringify(userWd));
 
     syncReferralsWithOrders();
 
-    const snap = JSON.stringify({ orders, catalog, coupons, ads, zones, cats, config, refEarn, userWd });
+    const snap = JSON.stringify({ orders, catalog, coupons, ads, zones, cats, config, refEarn });
     if (snap !== lastSnapshot) {
       lastSnapshot = snap;
       applyHeaderTagline();
@@ -894,7 +907,7 @@
       const st = o.status || "Pending";
       const idx = steps.indexOf(st);
       const stepText = idx >= 0 ? `Step ${idx + 1}/5: ${st}` : st;
-      const otpCode = o.deliveryOtp || "----";
+      const otpCode = getOrderOtp(o);
       const isDelivered = st === "Delivered";
       return `
         <div class="order-card">
@@ -976,7 +989,7 @@
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <b>₹${safeNum(w.amount, 0)} • ${esc(w.method || "UPI")}</b>
-            <span class="pill ${w.status === "Paid" ? "open" : ""}">${esc(w.status || "Pending")}</span>
+            <span class="pill ${w.status === "Paid" ? "open" : ""}">${esc(w.status || "Sent via WhatsApp")}</span>
           </div>
           <small style="color:var(--muted); display:block; margin-top:3px;">${esc(w.destSummary || "")} • ${esc(w.createdAt || "")}</small>
         </div>
@@ -984,7 +997,7 @@
     }
   }
 
-  async function submitWithdrawRequest() {
+  function submitWithdrawRequest() {
     syncReferralsWithOrders();
     const amt = Math.round(safeNum(document.getElementById("wdAmount").value, 0));
     const method = document.getElementById("wdMethod").value;
@@ -1010,26 +1023,28 @@
     }
 
     const p = getProfile();
-    const cloudWd = Array.isArray(await rtdbGet("user_withdraws")) ? await rtdbGet("user_withdraws") : getUserWithdraws();
-    const list = Array.isArray(cloudWd) ? [...cloudWd] : [];
+    const wdId = "WD-" + Math.floor(1000 + Math.random() * 9000);
+    const list = getUserWithdraws();
     const entry = {
-      id: "WD-" + Math.floor(1000 + Math.random() * 9000),
+      id: wdId,
       userName: p.name || "Customer",
       userPhone: p.phone || "",
       amount: amt,
       method,
       destSummary,
       details,
-      status: "Pending",
+      status: "Sent via WhatsApp",
       createdAt: new Date().toLocaleString()
     };
     list.unshift(entry);
     localStorage.setItem(WITHDRAW_KEY, JSON.stringify(list));
     localStorage.setItem(LEGACY_WITHDRAW_KEY, JSON.stringify(list));
-    await rtdbPut("user_withdraws", list);
     document.getElementById("wdAmount").value = "";
     renderWalletAndWithdraws();
-    toast(`₹${amt} Withdrawal ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!`);
+
+    const waText = `ನಮಸ್ಕಾರ, KundaOne Customer Withdraw ವಿನಂತಿ:\nID: ${wdId}\nಹೆಸರು: ${entry.userName}\nಫೋನ್: ${entry.userPhone || "-"}\nಮೊತ್ತ: ₹${amt}\nವಿಧಾನ: ${destSummary}`;
+    toast(`₹${amt} — WhatsApp ತೆರೆಯಲಾಗುತ್ತಿದೆ!`);
+    openWhatsAppDirect(waText);
   }
 
   function renderMyReferStatus() {
@@ -1078,7 +1093,7 @@
     toast("KundaOne App Link Copy ಆಗಿದೆ!");
   }
 
-  async function submitAdInquiry() {
+  function submitAdInquiry() {
     const refUser = (document.getElementById("inqRefUser").value || "").trim();
     const biz = (document.getElementById("inqBizName").value || "").trim();
     const offer = (document.getElementById("inqOfferText").value || "").trim();
@@ -1088,24 +1103,28 @@
       return;
     }
 
-    const cloudInq = Array.isArray(await rtdbGet("ad_inquiries")) ? await rtdbGet("ad_inquiries") : [];
+    const leadId = "INQ-" + Math.floor(1000 + Math.random() * 9000);
     let localInq = [];
     try { localInq = JSON.parse(localStorage.getItem(AD_INQ_KEY) || "[]"); } catch (e) {}
-    const list = mergeById(localInq, cloudInq, "id");
+    if (!Array.isArray(localInq)) localInq = [];
 
-    list.unshift({
-      id: "INQ-" + Date.now(),
+    localInq.unshift({
+      id: leadId,
       refUser, biz, offer, phone,
       commissionEarned: 200,
+      status: "Sent via WhatsApp",
       createdAt: new Date().toLocaleString()
     });
-    localStorage.setItem(AD_INQ_KEY, JSON.stringify(list));
-    await rtdbPut("ad_inquiries", list);
+    localStorage.setItem(AD_INQ_KEY, JSON.stringify(localInq));
+
+    const waText = `ನಮಸ್ಕಾರ, KundaOne ಹೊಸ Ad Enquiry ಬಂದಿದೆ.\nID: ${leadId}\nRef (ಹೆಸರು/ಫೋನ್): ${refUser}\nಅಂಗಡಿ / ಬ್ಯುಸಿನೆಸ್: ${biz}\nOffer / Ad ವಿವರ: ${offer || "-"}\nಬ್ಯುಸಿನೆಸ್ ಫೋನ್: ${phone}\nCommission: +₹200`;
+
     document.getElementById("inqBizName").value = "";
     document.getElementById("inqOfferText").value = "";
     document.getElementById("inqPhone").value = "";
     closeModal("adInquiryModal");
-    toast("Ad Inquiry ಸಲ್ಲಿಕೆಯಾಗಿದೆ! ₹200 Commission ನಿಮ್ಮ Earnings ಗೆ ಸೇರಿದೆ.");
+    toast("Ad Enquiry — WhatsApp ತೆರೆಯಲಾಗುತ್ತಿದೆ!");
+    openWhatsAppDirect(waText);
   }
 
   function renderMediaAdSlider() {
