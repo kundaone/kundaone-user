@@ -665,8 +665,7 @@
   }
 
   function openForgotPasswordBox() {
-    const box = document.getElementById("forgotPasswordPanel");
-    box.style.display = "block";
+    document.getElementById("forgotPasswordPanel").style.display = "block";
   }
 
   function detectRegisterGps() {
@@ -886,7 +885,7 @@
 
     let validPass = matchedUser.passHash === passHash;
 
-    // If user reset password via Email in Firebase Auth, verify against Firebase Auth and sync hash
+    // Sync if user reset password via Firebase Email Reset link
     if (!validPass && matchedUser.email) {
       const fbSignIn = await firebaseAuthRest("signInWithPassword", {
         email: matchedUser.email,
