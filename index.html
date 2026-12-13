@@ -20,17 +20,6 @@
     .container { max-width: 660px; margin: 0 auto; padding: 14px; }
     .card { background: var(--card); border-radius: 15px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
 
-    /* Auth Gate Screen */
-    .auth-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(160deg, #0b2545 0%, #173b66 55%, #f8fafc 55%); }
-    .auth-card { width: 100%; max-width: 460px; background: #ffffff; border-radius: 20px; padding: 20px; border: 1px solid #cbd5e1; box-shadow: 0 14px 34px rgba(11,37,69,0.22); }
-    .auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin: 12px 0; }
-    .auth-tab-btn { padding: 9px; border: none; border-radius: 9px; font-weight: 800; font-size: 0.84rem; cursor: pointer; background: transparent; color: var(--muted); }
-    .auth-tab-btn.active { background: var(--primary); color: #ffffff; }
-    .auth-msg { font-size: 0.8rem; font-weight: 700; margin-top: 8px; padding: 8px 10px; border-radius: 9px; display: none; }
-    .auth-msg.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: block; }
-    .auth-msg.ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; display: block; }
-    .locked-chip { display: inline-flex; align-items: center; gap: 5px; background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
-
     .ad-carousel { position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.12); background: #0b2545; height: 156px; }
     .ad-slides { display: flex; height: 100%; transition: transform 0.45s ease; }
     .ad-slide { min-width: 100%; height: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #0b2545; }
@@ -43,7 +32,6 @@
     label { font-size: 0.78rem; font-weight: 700; color: var(--primary); display: block; margin-top: 8px; margin-bottom: 4px; }
     label:first-child { margin-top: 0; }
     select, input, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.9rem; background: #fff; outline: none; }
-    input[readonly], textarea[readonly] { background: #f1f5f9; color: #334155; font-weight: 700; }
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .cat-btn { background: white; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 4px; text-align: center; font-size: 0.7rem; font-weight: 700; cursor: pointer; position: relative; }
     .cat-btn.active { border-color: var(--accent); background: #fff7ed; color: var(--primary); }
@@ -85,7 +73,7 @@
     .pay-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .pay-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: #fff; }
     .pay-card input { width: auto; margin: 0; }
-    .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #0b2545; color: white; padding: 9px 16px; border-radius: 22px; font-size: 0.84rem; font-weight: 700; z-index: 600; display: none; }
+    .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #0b2545; color: white; padding: 9px 16px; border-radius: 22px; font-size: 0.84rem; font-weight: 700; z-index: 500; display: none; }
     .order-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-top: 8px; background: #f8fafc; font-size: 0.85rem; }
     .otp-badge-box { margin-top: 8px; background: #fff7ed; border: 1.5px dashed #f97316; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; }
     .otp-code-big { font-size: 1.2rem; font-weight: 900; letter-spacing: 3px; color: #c2410c; background: #ffedd5; padding: 3px 10px; border-radius: 8px; }
@@ -115,394 +103,277 @@
 
 <div id="toast" class="toast"></div>
 
-<!-- MANDATORY SECURE LOGIN & REGISTER GATE -->
-<div id="userAuthGate" class="auth-gate">
-  <div class="auth-card">
-    <div style="text-align:center;">
-      <div style="width:54px; height:54px; margin:0 auto 8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; display:flex; align-items:center; justify-content:center;">
-        <svg viewBox="0 0 100 110" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo-box" title="KundaOne - Everything You Need. One App.">
+        <svg viewBox="0 0 100 110" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
           <path d="M36 22 V14 C36 7 64 7 64 14 V22" fill="none" stroke="#0b2545" stroke-width="6" stroke-linecap="round"/>
           <rect x="25" y="22" width="50" height="76" rx="25" fill="#0b2545"/>
           <rect x="37" y="34" width="12" height="52" rx="5" fill="#ffffff"/>
           <path d="M20 58 Q40 68 78 28 L88 38 L58 63 L85 92 L67 92 L47 68 Q27 68 20 58 Z" fill="#f97316"/>
         </svg>
       </div>
-      <h2 style="font-size:1.3rem; font-weight:900; color:var(--primary);">Kunda<span style="color:var(--accent);">One</span></h2>
-      <small style="color:var(--muted); font-weight:700;">🔒 ಸುರಕ್ಷಿತ ಆರ್ಡರ್‌ಗಾಗಿ Login ಅಥವಾ Register ಕಡ್ಡಾಯ</small>
-    </div>
-
-    <div class="auth-switch">
-      <button type="button" id="authBtnLogin" class="auth-tab-btn active" onclick="switchAuthMode('login')">🔓 Login</button>
-      <button type="button" id="authBtnRegister" class="auth-tab-btn" onclick="switchAuthMode('register')">📝 New Register</button>
-    </div>
-
-    <div id="authMessageBox" class="auth-msg"></div>
-
-    <!-- LOGIN PANE: Mobile Number OR Name + Password -->
-    <div id="authLoginPane">
-      <label>Mobile Number ಅಥವಾ Name *</label>
-      <input type="text" id="loginIdInput" placeholder="ಉದಾ: 9876543210 ಅಥವಾ ರಮೇಶ್ ಶೆಟ್ಟಿ" autocomplete="username" onkeydown="if(event.key==='Enter') handleUserLogin()">
-
-      <label>Password *</label>
-      <input type="password" id="loginPasswordInput" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleUserLogin()">
-
-      <div style="display:flex; justify-content:flex-end; margin-top:6px;">
-        <button type="button" style="background:none; border:none; color:var(--blue); font-size:0.78rem; font-weight:800; cursor:pointer;" onclick="openForgotPasswordBox()">
-          🔑 Forgot Password? (Email Reset)
-        </button>
-      </div>
-
-      <button type="button" id="loginSubmitBtn" class="btn btn-success" style="width:100%; margin-top:12px; padding:11px;" onclick="handleUserLogin()">
-        🔓 Secure Login & Lock Session
-      </button>
-
-      <!-- FORGOT PASSWORD INLINE PANEL -->
-      <div id="forgotPasswordPanel" style="display:none; margin-top:12px; padding:11px; border-radius:12px; background:#f0f9ff; border:1px solid #bae6fd;">
-        <b style="font-size:0.82rem; color:#0369a1; display:block; margin-bottom:4px;">📧 Email ಮೂಲಕ Password Reset ಮಾಡಿ</b>
-        <small style="color:var(--muted); display:block; margin-bottom:6px;">ನಿಮ್ಮ ರಿಜಿಸ್ಟರ್ ಆದ Email ID ನಮೂದಿಸಿ — Password Reset ಲಿಂಕ್ ನಿಮ್ಮ Email ಗೆ ಬರುತ್ತದೆ.</small>
-        <input type="email" id="forgotEmailInput" placeholder="ನಿಮ್ಮ Email ID ನಮೂದಿಸಿ">
-        <div style="display:flex; gap:6px; margin-top:8px;">
-          <button type="button" class="btn btn-sm btn-blue" style="flex:1;" onclick="sendResetEmailToUser()">📩 Send Reset Link to Email</button>
-          <button type="button" class="btn btn-sm btn-danger" onclick="document.getElementById('forgotPasswordPanel').style.display='none'">✕</button>
-        </div>
+      <div>
+        <h1>Kunda<span>One</span></h1>
+        <small id="headerTimeLine">Everything You Need. One App. • ನಮ್ಮ ಊರು, ನಮ್ಮ ಆ್ಯಪ್.</small>
       </div>
     </div>
+    <div class="hdr-btns">
+      <button type="button" class="btn btn-sm btn-accent" onclick="openModal('adInquiryModal')">📢 Ad ತಂದುಕೊಡಿ</button>
+      <button type="button" class="btn btn-sm btn-blue" onclick="openAccountModal('profile')">👤 Menu</button>
+    </div>
+  </div>
+</header>
 
-    <!-- REGISTER PANE: Name, Mobile No, Email, Password, GPS, Address -->
-    <div id="authRegisterPane" style="display:none;">
+<div class="container">
+  <div class="ad-carousel">
+    <div class="ad-slides" id="adSlidesTrack"></div>
+    <div class="ad-dots" id="adDotsBox"></div>
+  </div>
+
+  <div class="card">
+    <label>📍 ನಿಮ್ಮ ಡೆಲಿವರಿ / ಸೇವಾ ಝೋನ್ (Zone)</label>
+    <select id="zoneSelect" onchange="renderCatalog();"></select>
+    <input type="text" id="searchInput" placeholder="🔍 ಮೀನು, ಚಿಕನ್, ದಿನಸಿ, ಹಣ್ಣು, ಫ್ಯಾನ್/ಟ್ಯಾಪ್ ಸೇವೆ ಹುಡುಕಿ..." oninput="renderCatalog()" style="margin-top:10px;">
+  </div>
+
+  <div class="cat-grid" id="catGridBox"></div>
+
+  <h2 id="catHeading" style="font-size:1.05rem; margin-bottom:10px;">ಇವತ್ತಿನ ತಾಜಾ ಮೀನು</h2>
+  <div id="catalogList"></div>
+</div>
+
+<div class="cart-float" id="cartBar">
+  <div>
+    <strong id="cartSummaryText">0 Items</strong><br>
+    <span id="cartPayText" style="color:#fdba74; font-weight:900; font-size:1rem;">₹0</span>
+  </div>
+  <button type="button" class="btn btn-accent" onclick="openCartModal()">View Cart & Bill ➔</button>
+</div>
+
+<div class="modal" id="accountModal">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>👤 KundaOne — ನನ್ನ ಖಾತೆ</h3>
+      <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('accountModal')">✕</button>
+    </div>
+
+    <div class="acc-tabs">
+      <button type="button" class="acc-tab active" id="atab-profile" onclick="switchAccountTab('profile')">👤 Profile</button>
+      <button type="button" class="acc-tab" id="atab-orders" onclick="switchAccountTab('orders')">📦 Orders & OTP</button>
+      <button type="button" class="acc-tab" id="atab-earnings" onclick="switchAccountTab('earnings')">💰 Earnings & Withdraw</button>
+      <button type="button" class="acc-tab" id="atab-refer" onclick="switchAccountTab('refer')">🎁 Refer & Earn</button>
+      <button type="button" class="acc-tab" id="atab-share" onclick="switchAccountTab('share')">📤 Share & Help</button>
+    </div>
+
+    <div id="apane-profile">
       <div class="grid-2">
         <div>
-          <label>ಪೂರ್ಣ ಹೆಸರು (Full Name) *</label>
-          <input type="text" id="regNameInput" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
+          <label>ನಿಮ್ಮ ಹೆಸರು *</label>
+          <input type="text" id="profName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
         </div>
         <div>
           <label>ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
-          <input type="tel" id="regPhoneInput" maxlength="10" inputmode="numeric" placeholder="9876543210">
+          <input type="tel" id="profPhone" maxlength="10" placeholder="9876543210">
         </div>
       </div>
-
-      <label>Email ID (Password Reset ಗೆ ಕಡ್ಡಾಯ) *</label>
-      <input type="email" id="regEmailInput" placeholder="ಉದಾ: ramesh@gmail.com" autocomplete="email">
 
       <div class="grid-2">
         <div>
-          <label>Create Password (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ) *</label>
-          <input type="password" id="regPassInput" placeholder="••••••••">
+          <label>ಮನೆ ಸಂಖ್ಯೆ / ಫ್ಲಾಟ್ / ಬೀದಿ</label>
+          <input type="text" id="profHouse" placeholder="ಉದಾ: ಮನೆ ನಂ 12, ಭಾಗ್ವಾಡಿ">
         </div>
         <div>
-          <label>Confirm Password *</label>
-          <input type="password" id="regPassConfirmInput" placeholder="••••••••">
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap;">
-        <label style="margin:0;">GPS Location (ನಿಖರ ಸ್ಥಳ) *</label>
-        <button type="button" class="btn btn-sm btn-blue" onclick="detectRegisterGps()">📍 Get Live GPS</button>
-      </div>
-      <div class="loc-card" id="regGpsBox" style="margin-top:4px; padding:7px 10px;">
-        <span id="regGpsStatus">📍 ಮೇಲಿನ ಬಟನ್ ಒತ್ತಿ GPS Location ಪಡೆಯಿರಿ</span>
-      </div>
-
-      <label>ಮನೆ ಸಂಖ್ಯೆ & ಪೂರ್ಣ ವಿಳಾಸ / Landmark *</label>
-      <textarea id="regAddrInput" rows="2" placeholder="ಉದಾ: ಮನೆ ನಂ 12, ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ, ಕುಂದಾಪುರ"></textarea>
-
-      <button type="button" id="registerSubmitBtn" class="btn btn-accent" style="width:100%; margin-top:12px; padding:11px;" onclick="handleUserRegister()">
-        ✅ Register, Lock & Enter App
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN CUSTOMER APP (VISIBLE ONLY AFTER SECURE LOGIN) -->
-<div id="customerMainApp" style="display:none;">
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo-box" title="KundaOne - Everything You Need. One App.">
-          <svg viewBox="0 0 100 110" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-            <path d="M36 22 V14 C36 7 64 7 64 14 V22" fill="none" stroke="#0b2545" stroke-width="6" stroke-linecap="round"/>
-            <rect x="25" y="22" width="50" height="76" rx="25" fill="#0b2545"/>
-            <rect x="37" y="34" width="12" height="52" rx="5" fill="#ffffff"/>
-            <path d="M20 58 Q40 68 78 28 L88 38 L58 63 L85 92 L67 92 L47 68 Q27 68 20 58 Z" fill="#f97316"/>
-          </svg>
-        </div>
-        <div>
-          <h1>Kunda<span>One</span></h1>
-          <small id="headerTimeLine">Everything You Need. One App. • ನಮ್ಮ ಊರು, ನಮ್ಮ ಆ್ಯಪ್.</small>
-        </div>
-      </div>
-      <div class="hdr-btns">
-        <button type="button" class="btn btn-sm btn-accent" onclick="openModal('adInquiryModal')">📢 Ad ತಂದುಕೊಡಿ</button>
-        <button type="button" class="btn btn-sm btn-blue" onclick="openAccountModal('profile')">👤 Menu</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <div class="ad-carousel">
-      <div class="ad-slides" id="adSlidesTrack"></div>
-      <div class="ad-dots" id="adDotsBox"></div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
-        <span class="locked-chip" id="hdrVerifiedUserChip">🔒 Verified Account</span>
-        <small style="color:var(--muted); font-weight:700;" id="hdrUserPhoneTag"></small>
-      </div>
-      <label>📍 ನಿಮ್ಮ ಡೆಲಿವರಿ / ಸೇವಾ ಝೋನ್ (Zone)</label>
-      <select id="zoneSelect" onchange="renderCatalog();"></select>
-      <input type="text" id="searchInput" placeholder="🔍 ಮೀನು, ಚಿಕನ್, ದಿನಸಿ, ಹಣ್ಣು, ಫ್ಯಾನ್/ಟ್ಯಾಪ್ ಸೇವೆ ಹುಡುಕಿ..." oninput="renderCatalog()" style="margin-top:10px;">
-    </div>
-
-    <div class="cat-grid" id="catGridBox"></div>
-
-    <h2 id="catHeading" style="font-size:1.05rem; margin-bottom:10px;">ಇವತ್ತಿನ ತಾಜಾ ಮೀನು</h2>
-    <div id="catalogList"></div>
-  </div>
-
-  <div class="cart-float" id="cartBar">
-    <div>
-      <strong id="cartSummaryText">0 Items</strong><br>
-      <span id="cartPayText" style="color:#fdba74; font-weight:900; font-size:1rem;">₹0</span>
-    </div>
-    <button type="button" class="btn btn-accent" onclick="openCartModal()">View Cart & Bill ➔</button>
-  </div>
-
-  <div class="modal" id="accountModal">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>👤 KundaOne — ನನ್ನ ಖಾತೆ</h3>
-        <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('accountModal')">✕</button>
-      </div>
-
-      <div class="acc-tabs">
-        <button type="button" class="acc-tab active" id="atab-profile" onclick="switchAccountTab('profile')">👤 Profile</button>
-        <button type="button" class="acc-tab" id="atab-orders" onclick="switchAccountTab('orders')">📦 Orders & OTP</button>
-        <button type="button" class="acc-tab" id="atab-earnings" onclick="switchAccountTab('earnings')">💰 Earnings & Withdraw</button>
-        <button type="button" class="acc-tab" id="atab-refer" onclick="switchAccountTab('refer')">🎁 Refer & Earn</button>
-        <button type="button" class="acc-tab" id="atab-share" onclick="switchAccountTab('share')">📤 Share & Help</button>
-      </div>
-
-      <div id="apane-profile">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-          <span class="locked-chip">🔒 Account Locked & Verified</span>
-          <button type="button" class="btn btn-sm btn-danger" onclick="logoutCustomerAccount()">🚪 Logout</button>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label>ನಿಮ್ಮ ಹೆಸರು *</label>
-            <input type="text" id="profName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
-          </div>
-          <div>
-            <label>ಮೊಬೈಲ್ ನಂಬರ್ (Locked) *</label>
-            <input type="tel" id="profPhone" maxlength="10" readonly>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label>Email ID (Password Reset ಗೆ)</label>
-            <input type="email" id="profEmail" readonly>
-          </div>
-          <div>
-            <label>ಮನೆ ಸಂಖ್ಯೆ / ಫ್ಲಾಟ್ / ಬೀದಿ</label>
-            <input type="text" id="profHouse" placeholder="ಉದಾ: ಮನೆ ನಂ 12, ಭಾಗ್ವಾಡಿ">
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
-          <label style="margin:0;">ನಿಜವಾದ ವಿಳಾಸ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
-          <button type="button" class="btn btn-sm btn-blue" onclick="detectRealLocation('profile')">📍 Update My Real GPS Location</button>
-        </div>
-        <textarea id="profAddr" rows="2" placeholder="ಉದಾ: ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ, ಹೇಮ್ಮಾಡಿ–ಕೊಲ್ಲೂರು ರಸ್ತೆ"></textarea>
-
-        <div class="loc-card" id="profLocBox">
-          <b>🗺️ Real GPS Location:</b> <span id="profLocText">ಇನ್ನೂ GPS Location ಸೆಟ್ ಮಾಡಿಲ್ಲ</span>
-        </div>
-
-        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-success" style="flex:2;" onclick="saveUserProfile()">💾 Update Profile</button>
-          <button type="button" class="btn btn-blue" style="flex:1;" onclick="triggerProfilePasswordReset()">🔑 Reset Password</button>
-        </div>
-      </div>
-
-      <div id="apane-orders" style="display:none;">
-        <div id="myOrdersHistoryBox"></div>
-      </div>
-
-      <div id="apane-earnings" style="display:none;">
-        <div class="wallet-box">
-          <small>Total Available Earnings (Ad + Delivered Refer Bonus)</small>
-          <b id="walletBalanceDisplay">₹0</b>
-          <small id="walletBreakdownSub" style="margin-top:4px;">Ad: ₹0 • Refer (Delivered): ₹0 • Pending Refer: ₹0 • Paid: ₹0</small>
-        </div>
-
-        <label>Withdraw ಮೊತ್ತ (₹) *</label>
-        <input type="number" id="wdAmount" min="1" placeholder="ಉದಾ: 200">
-
-        <label>ಪಾವತಿ ವಿಧಾನ (UPI ಅಥವಾ Bank Account) *</label>
-        <select id="wdMethod" onchange="toggleWdFields()">
-          <option value="UPI">📱 UPI ID (GPay / PhonePe / Paytm / BHIM)</option>
-          <option value="BANK">🏦 Bank Account (Account No + IFSC)</option>
-        </select>
-
-        <div id="wdUpiBox">
-          <label>ನಿಮ್ಮ UPI ID *</label>
-          <input type="text" id="wdUpiId" placeholder="ಉದಾ: ramesh@okicici ಅಥವಾ 9876543210@ybl">
-        </div>
-
-        <div id="wdBankBox" style="display:none;">
-          <label>ಖಾತೆದಾರರ ಹೆಸರು (Account Holder Name) *</label>
-          <input type="text" id="wdAccHolder" placeholder="ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿರುವ ಹೆಸರು">
-          <div class="grid-2">
-            <div>
-              <label>Bank Account Number *</label>
-              <input type="text" id="wdAccNo" placeholder="Account Number">
-            </div>
-            <div>
-              <label>IFSC Code *</label>
-              <input type="text" id="wdIfsc" placeholder="ಉದಾ: SBIN0001234">
-            </div>
-          </div>
-        </div>
-
-        <button type="button" class="btn btn-purple" style="width:100%; margin-top:12px;" onclick="submitWithdrawRequest()">💸 Request Withdraw (Send to WhatsApp)</button>
-        <div id="myWithdrawListBox" style="margin-top:12px;"></div>
-      </div>
-
-      <div id="apane-refer" style="display:none;">
-        <div class="card" style="background:#fff7ed; border-color:#fdba74; margin-bottom:10px;">
-          <h4 style="font-size:1rem; color:var(--primary);">🎁 ಸ್ನೇಹಿತರನ್ನು ರೆಫರ್ ಮಾಡಿ — ಪ್ರತಿ Delivered ಆರ್ಡರ್‌ಗೆ ₹25!</h4>
-          <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-            ನಿಮ್ಮ Referral Code ಮೂಲಕ ಸ್ನೇಹಿತರು ಆರ್ಡರ್ ಮಾಡಿ ಅದು <b>Delivered</b> ಆದ ತಕ್ಷಣ ನಿಮಗೆ <b>₹25</b> Bonus ನೇರವಾಗಿ ನಿಮ್ಮ <b>Earnings</b> ವ್ಯಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.
-          </p>
-          <div class="ref-code-box">
-            <small style="color:var(--muted); font-weight:700;">ನಿಮ್ಮ Referral Code</small>
-            <b id="myRefCodeDisplay">KO-USER</b>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-success" style="flex:1;" onclick="shareReferWhatsApp()">📲 WhatsApp Refer</button>
-            <button type="button" class="btn btn-sm btn-blue" style="flex:1;" onclick="copyReferCode()">📋 Copy Code</button>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:0;">
-          <h4 style="font-size:0.9rem;">📋 ನಿಮ್ಮ Referral Bonus ಸ್ಥಿತಿ (₹25 / Order)</h4>
-          <div id="myReferStatusListBox" style="margin-top:8px;"></div>
-        </div>
-      </div>
-
-      <div id="apane-share" style="display:none;">
-        <div class="card" style="background:#f8fafc; border-color:#cbd5e1; text-align:center; margin-bottom:10px;">
-          <h4 style="font-size:1rem; color:var(--primary); margin-bottom:6px;">🛍️ KundaOne ಆ್ಯಪ್ ಶೇರ್ ಮಾಡಿ</h4>
-          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-            Everything You Need. One App. • ನಮ್ಮ ಊರು, ನಮ್ಮ ಆ್ಯಪ್.
-          </p>
-          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-success" onclick="shareAppWhatsApp()">📲 Share on WhatsApp</button>
-            <button type="button" class="btn btn-blue" onclick="copyAppLink()">📋 Copy App Link</button>
-          </div>
-        </div>
-
-        <div class="card" style="text-align:center; margin-bottom:0;">
-          <h4 style="font-size:0.95rem; margin-bottom:6px;">📞 Help & Support</h4>
-          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <a class="btn btn-sm btn-success" href="https://wa.me/919108151310?text=%F0%9F%9B%8D%EF%B8%8F%20KundaOne%20Support" target="_blank" rel="noopener noreferrer">💬 WhatsApp Help</a>
-            <a class="btn btn-sm btn-blue" href="tel:9108151310">📞 Call Support</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="adInquiryModal">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>📢 Ad ತಂದುಕೊಡಿ — Commission ಪಡೆಯಿರಿ!</h3>
-        <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('adInquiryModal')">✕</button>
-      </div>
-      <label>ಜಾಹೀರಾತು ತಂದ ನಿಮ್ಮ ಹೆಸರು / ಮೊಬೈಲ್ (Commission ಗೆ) *</label>
-      <input type="text" id="inqRefUser" placeholder="ಉದಾ: ಕಿರಣ್ - 9845012345">
-      <label>ಅಂಗಡಿ / ಬ್ಯುಸಿನೆಸ್ ಹೆಸರು *</label>
-      <input type="text" id="inqBizName" placeholder="ಉದಾ: ಕುಂದಾಪುರ ಜ್ಯುವೆಲರಿ">
-      <label>Ad ವಿವರ / Image ಅಥವಾ Video ಲಿಂಕ್</label>
-      <input type="text" id="inqOfferText" placeholder="ಉದಾ: Image/Video Ad - 15 ದಿನ">
-      <label>ಬ್ಯುಸಿನೆಸ್ ಸಂಪರ್ಕ ಮೊಬೈಲ್ ನಂಬರ್ *</label>
-      <input type="tel" id="inqPhone" maxlength="10" placeholder="9876543210">
-      <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="submitAdInquiry()">✅ Submit & Send to WhatsApp</button>
-    </div>
-  </div>
-
-  <div class="modal" id="cartModal">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>🛒 Cart, Price Breakup & Delivery Location</h3>
-        <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('cartModal')">✕</button>
-      </div>
-      <div id="cartLines" style="margin-top:10px;"></div>
-
-      <div class="coupon-header-row">
-        <label>🎟️ Coupon Code (ಐಚ್ಛಿಕ)</label>
-        <div class="coupon-tags-inline" id="availableCouponChips"></div>
-      </div>
-      <div class="coupon-row">
-        <input type="text" id="couponCodeInput" placeholder="Coupon Code ಟೈಪ್ ಮಾಡಿ">
-        <button type="button" class="btn btn-sm btn-accent" onclick="applyCouponCode()">Apply</button>
-      </div>
-      <small id="couponStatusMsg" style="color:var(--success); font-weight:700; display:block; margin-top:4px;"></small>
-
-      <div class="bill-table" id="billBreakup"></div>
-      <div id="serviceMaterialNote" class="service-note-box" style="display:none;">
-        ℹ️ ಗಮನಿಸಿ: ಇದು ಸೇವಾ ಶುಲ್ಕ (Labour / Service Charge) ಮಾತ್ರ. ವೈರ್, ಟ್ಯಾಪ್, ಪೈಪ್ ಮುಂತಾದ ಸಾಮಗ್ರಿಗಳ (Spare Parts) ಬೆಲೆ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ.
-      </div>
-
-      <div style="margin-top:8px;">
-        <span class="locked-chip">🔒 Verified Delivery Account Details</span>
-      </div>
-
-      <label>ನಿಮ್ಮ ಹೆಸರು *</label>
-      <input type="text" id="cName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
-
-      <div class="grid-2">
-        <div>
-          <label>ಮೊಬೈಲ್ ನಂಬರ್ (Verified) *</label>
-          <input type="tel" id="cPhone" maxlength="10" readonly>
-        </div>
-        <div>
-          <label>ಮನೆ / ಕಟ್ಟಡ ವಿವರ</label>
-          <input type="text" id="cHouse" placeholder="ಉದಾ: ಮನೆ ನಂ 12">
+          <label>Profile PIN (4 ಅಂಕಿ — Security)</label>
+          <input type="password" id="profPin" maxlength="4" inputmode="numeric" placeholder="ಉದಾ: 1234">
         </div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
-        <label style="margin:0;">ಡೆಲಿವರಿ / ಸೇವಾ ವಿಳಾಸ & ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
-        <button type="button" class="btn btn-sm btn-blue" onclick="detectRealLocation('cart')">📍 Refresh Live GPS</button>
+        <label style="margin:0;">ನಿಜವಾದ ವಿಳಾಸ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
+        <button type="button" class="btn btn-sm btn-blue" onclick="detectRealLocation('profile')">📍 Use My Real GPS Location</button>
       </div>
-      <textarea id="cAddr" rows="2" placeholder="ಉದಾ: ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ"></textarea>
-      <small id="cartGpsStatus" style="color:var(--primary); font-weight:700; display:block; margin-top:3px;"></small>
+      <textarea id="profAddr" rows="2" placeholder="ಉದಾ: ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ, ಹೇಮ್ಮಾಡಿ–ಕೊಲ್ಲೂರು ರಸ್ತೆ"></textarea>
 
-      <label>🎁 ಸ್ನೇಹಿತರ Referral Code (ಐಚ್ಛಿಕ — ಆರ್ಡರ್ Delivered ಆದಾಗ ₹25 Bonus)</label>
-      <input type="text" id="cFriendRefCode" placeholder="ಉದಾ: KO-1234">
-
-      <label>ಪಾವತಿ ವಿಧಾನ (Payment Method) *</label>
-      <div class="pay-box">
-        <label class="pay-card">
-          <input type="radio" name="userPayMethod" value="COD" checked>
-          💵 Cash on Delivery / Service
-        </label>
-        <label class="pay-card">
-          <input type="radio" name="userPayMethod" value="RAZORPAY">
-          💳 Online (Razorpay)
-        </label>
+      <div class="loc-card" id="profLocBox">
+        <b>🗺️ Real GPS Location:</b> <span id="profLocText">ಇನ್ನೂ GPS Location ಸೆಟ್ ಮಾಡಿಲ್ಲ</span>
       </div>
 
-      <label>ವಿಶೇಷ ಸೂಚನೆ / Note (ಐಚ್ಛಿಕ)</label>
-      <input type="text" id="cNote" placeholder="ಉದಾ: ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ ಬನ್ನಿ / ಸಣ್ಣ ಪೀಸ್ ಮಾಡಿ...">
-      <div style="display:flex; gap:10px; margin-top:14px;">
-        <button type="button" class="btn btn-danger" style="flex:1;" onclick="closeModal('cartModal')">Close</button>
-        <button type="button" class="btn btn-success" style="flex:2;" onclick="submitOrder()">✅ Confirm Order</button>
+      <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="saveUserProfile()">💾 Save Secure Profile</button>
+    </div>
+
+    <div id="apane-orders" style="display:none;">
+      <div id="myOrdersHistoryBox"></div>
+    </div>
+
+    <div id="apane-earnings" style="display:none;">
+      <div class="wallet-box">
+        <small>Total Available Earnings (Ad + Delivered Refer Bonus)</small>
+        <b id="walletBalanceDisplay">₹0</b>
+        <small id="walletBreakdownSub" style="margin-top:4px;">Ad: ₹0 • Refer (Delivered): ₹0 • Pending Refer: ₹0 • Paid: ₹0</small>
       </div>
+
+      <label>Withdraw ಮೊತ್ತ (₹) *</label>
+      <input type="number" id="wdAmount" min="1" placeholder="ಉದಾ: 200">
+
+      <label>ಪಾವತಿ ವಿಧಾನ (UPI ಅಥವಾ Bank Account) *</label>
+      <select id="wdMethod" onchange="toggleWdFields()">
+        <option value="UPI">📱 UPI ID (GPay / PhonePe / Paytm / BHIM)</option>
+        <option value="BANK">🏦 Bank Account (Account No + IFSC)</option>
+      </select>
+
+      <div id="wdUpiBox">
+        <label>ನಿಮ್ಮ UPI ID *</label>
+        <input type="text" id="wdUpiId" placeholder="ಉದಾ: ramesh@okicici ಅಥವಾ 9876543210@ybl">
+      </div>
+
+      <div id="wdBankBox" style="display:none;">
+        <label>ಖಾತೆದಾರರ ಹೆಸರು (Account Holder Name) *</label>
+        <input type="text" id="wdAccHolder" placeholder="ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿರುವ ಹೆಸರು">
+        <div class="grid-2">
+          <div>
+            <label>Bank Account Number *</label>
+            <input type="text" id="wdAccNo" placeholder="Account Number">
+          </div>
+          <div>
+            <label>IFSC Code *</label>
+            <input type="text" id="wdIfsc" placeholder="ಉದಾ: SBIN0001234">
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-purple" style="width:100%; margin-top:12px;" onclick="submitWithdrawRequest()">💸 Request Withdraw (Send to WhatsApp)</button>
+      <div id="myWithdrawListBox" style="margin-top:12px;"></div>
+    </div>
+
+    <div id="apane-refer" style="display:none;">
+      <div class="card" style="background:#fff7ed; border-color:#fdba74; margin-bottom:10px;">
+        <h4 style="font-size:1rem; color:var(--primary);">🎁 ಸ್ನೇಹಿತರನ್ನು ರೆಫರ್ ಮಾಡಿ — ಪ್ರತಿ Delivered ಆರ್ಡರ್‌ಗೆ ₹25!</h4>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          ನಿಮ್ಮ Referral Code ಮೂಲಕ ಸ್ನೇಹಿತರು ಆರ್ಡರ್ ಮಾಡಿ ಅದು <b>Delivered</b> ಆದ ತಕ್ಷಣ ನಿಮಗೆ <b>₹25</b> Bonus ನೇರವಾಗಿ ನಿಮ್ಮ <b>Earnings</b> ವ್ಯಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.
+        </p>
+        <div class="ref-code-box">
+          <small style="color:var(--muted); font-weight:700;">ನಿಮ್ಮ Referral Code</small>
+          <b id="myRefCodeDisplay">KO-USER</b>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-success" style="flex:1;" onclick="shareReferWhatsApp()">📲 WhatsApp Refer</button>
+          <button type="button" class="btn btn-sm btn-blue" style="flex:1;" onclick="copyReferCode()">📋 Copy Code</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h4 style="font-size:0.9rem;">📋 ನಿಮ್ಮ Referral Bonus ಸ್ಥಿತಿ (₹25 / Order)</h4>
+        <div id="myReferStatusListBox" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <div id="apane-share" style="display:none;">
+      <div class="card" style="background:#f8fafc; border-color:#cbd5e1; text-align:center; margin-bottom:10px;">
+        <h4 style="font-size:1rem; color:var(--primary); margin-bottom:6px;">🛍️ KundaOne ಆ್ಯಪ್ ಶೇರ್ ಮಾಡಿ</h4>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+          Everything You Need. One App. • ನಮ್ಮ ಊರು, ನಮ್ಮ ಆ್ಯಪ್.
+        </p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-success" onclick="shareAppWhatsApp()">📲 Share on WhatsApp</button>
+          <button type="button" class="btn btn-blue" onclick="copyAppLink()">📋 Copy App Link</button>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center; margin-bottom:0;">
+        <h4 style="font-size:0.95rem; margin-bottom:6px;">📞 Help & Support</h4>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn btn-sm btn-success" href="https://wa.me/919108151310?text=%F0%9F%9B%8D%EF%B8%8F%20KundaOne%20Support" target="_blank" rel="noopener noreferrer">💬 WhatsApp Help</a>
+          <a class="btn btn-sm btn-blue" href="tel:9108151310">📞 Call Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="adInquiryModal">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>📢 Ad ತಂದುಕೊಡಿ — Commission ಪಡೆಯಿರಿ!</h3>
+      <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('adInquiryModal')">✕</button>
+    </div>
+    <label>ಜಾಹೀರಾತು ತಂದ ನಿಮ್ಮ ಹೆಸರು / ಮೊಬೈಲ್ (Commission ಗೆ) *</label>
+    <input type="text" id="inqRefUser" placeholder="ಉದಾ: ಕಿರಣ್ - 9845012345">
+    <label>ಅಂಗಡಿ / ಬ್ಯುಸಿನೆಸ್ ಹೆಸರು *</label>
+    <input type="text" id="inqBizName" placeholder="ಉದಾ: ಕುಂದಾಪುರ ಜ್ಯುವೆಲರಿ">
+    <label>Ad ವಿವರ / Image ಅಥವಾ Video ಲಿಂಕ್</label>
+    <input type="text" id="inqOfferText" placeholder="ಉದಾ: Image/Video Ad - 15 ದಿನ">
+    <label>ಬ್ಯುಸಿನೆಸ್ ಸಂಪರ್ಕ ಮೊಬೈಲ್ ನಂಬರ್ *</label>
+    <input type="tel" id="inqPhone" maxlength="10" placeholder="9876543210">
+    <button type="button" class="btn btn-success" style="width:100%; margin-top:12px;" onclick="submitAdInquiry()">✅ Submit & Send to WhatsApp</button>
+  </div>
+</div>
+
+<div class="modal" id="cartModal">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>🛒 Cart, Price Breakup & Delivery Location</h3>
+      <button type="button" class="btn btn-sm btn-danger" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartLines" style="margin-top:10px;"></div>
+
+    <div class="coupon-header-row">
+      <label>🎟️ Coupon Code (ಐಚ್ಛಿಕ)</label>
+      <div class="coupon-tags-inline" id="availableCouponChips"></div>
+    </div>
+    <div class="coupon-row">
+      <input type="text" id="couponCodeInput" placeholder="Coupon Code ಟೈಪ್ ಮಾಡಿ">
+      <button type="button" class="btn btn-sm btn-accent" onclick="applyCouponCode()">Apply</button>
+    </div>
+    <small id="couponStatusMsg" style="color:var(--success); font-weight:700; display:block; margin-top:4px;"></small>
+
+    <div class="bill-table" id="billBreakup"></div>
+    <div id="serviceMaterialNote" class="service-note-box" style="display:none;">
+      ℹ️ ಗಮನಿಸಿ: ಇದು ಸೇವಾ ಶುಲ್ಕ (Labour / Service Charge) ಮಾತ್ರ. ವೈರ್, ಟ್ಯಾಪ್, ಪೈಪ್ ಮುಂತಾದ ಸಾಮಗ್ರಿಗಳ (Spare Parts) ಬೆಲೆ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ.
+    </div>
+
+    <label>ನಿಮ್ಮ ಹೆಸರು *</label>
+    <input type="text" id="cName" placeholder="ಉದಾ: ರಮೇಶ್ ಶೆಟ್ಟಿ">
+
+    <div class="grid-2">
+      <div>
+        <label>ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
+        <input type="tel" id="cPhone" maxlength="10" placeholder="9876543210">
+      </div>
+      <div>
+        <label>ಮನೆ / ಕಟ್ಟಡ ವಿವರ</label>
+        <input type="text" id="cHouse" placeholder="ಉದಾ: ಮನೆ ನಂ 12">
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+      <label style="margin:0;">ಡೆಲಿವರಿ / ಸೇವಾ ವಿಳಾಸ & ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ *</label>
+      <button type="button" class="btn btn-sm btn-blue" onclick="detectRealLocation('cart')">📍 Fetch Live GPS</button>
+    </div>
+    <textarea id="cAddr" rows="2" placeholder="ಉದಾ: ಭಾಗ್ವಾಡಿ ಜಂಕ್ಷನ್ ಹತ್ತಿರ"></textarea>
+    <small id="cartGpsStatus" style="color:var(--primary); font-weight:700; display:block; margin-top:3px;"></small>
+
+    <label>🎁 ಸ್ನೇಹಿತರ Referral Code (ಐಚ್ಛಿಕ — ಆರ್ಡರ್ Delivered ಆದಾಗ ₹25 Bonus)</label>
+    <input type="text" id="cFriendRefCode" placeholder="ಉದಾ: KO-1234">
+
+    <label>ಪಾವತಿ ವಿಧಾನ (Payment Method) *</label>
+    <div class="pay-box">
+      <label class="pay-card">
+        <input type="radio" name="userPayMethod" value="COD" checked>
+        💵 Cash on Delivery / Service
+      </label>
+      <label class="pay-card">
+        <input type="radio" name="userPayMethod" value="RAZORPAY">
+        💳 Online (Razorpay)
+      </label>
+    </div>
+
+    <label>ವಿಶೇಷ ಸೂಚನೆ / Note (ಐಚ್ಛಿಕ)</label>
+    <input type="text" id="cNote" placeholder="ಉದಾ: ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ ಬನ್ನಿ / ಸಣ್ಣ ಪೀಸ್ ಮಾಡಿ...">
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button type="button" class="btn btn-danger" style="flex:1;" onclick="closeModal('cartModal')">Close</button>
+      <button type="button" class="btn btn-success" style="flex:2;" onclick="submitOrder()">✅ Confirm Order</button>
     </div>
   </div>
 </div>
@@ -514,9 +385,8 @@
   const RAZORPAY_API_KEY_ID = "rzp_live_U8Q4r9KgFVCz3F";
   const REFER_BONUS_AMOUNT = 25;
 
-  // Unified New Firebase RTDB & Auth Config
+  // Unified Firebase RTDB Base
   const RTDB_BASE = "https://kundaone-6c532-default-rtdb.firebaseio.com/kundafresh_rtdb";
-  const FIREBASE_WEB_API_KEY = "AIzaSyD-kundaone-6c532-web-key";
 
   // Unified Storage Keys across User, Shop Owner, Delivery Boy & Master Admin
   const ORDERS_KEY = "kundaone_pro_orders_v1";
@@ -529,11 +399,10 @@
   const WITHDRAW_KEY = "kundaone_user_withdraws_v1";
   const LEGACY_WITHDRAW_KEY = "kundaone_withdraw_requests_v1";
   const PROFILE_KEY = "kundaone_user_profile_v1";
-  const AUTH_SESSION_KEY = "kundaone_locked_user_session_v1";
-  const LAST_ORDER_TS_KEY = "kundaone_last_order_ts_v1";
   const CONFIG_KEY = "kundaone_master_config_v1";
   const ZONES_KEY = "kundaone_master_zones_v1";
   const CATS_KEY = "kundaone_master_cats_v1";
+  const SHOP_STATUS_KEY = "kundaone_shop_status_v1";
 
   const ZONE_HUB_COORDS = {
     "Bagvadi - Hemmadi - Noojadi - Haklady": { lat: 13.7045, lng: 74.6820 },
@@ -599,7 +468,6 @@
   let adTimer = null;
   let lastSnapshot = "";
   let detectedGpsCoords = null;
-  let registerGpsCoords = null;
 
   const WEIGHT_CATS = ["fish", "chicken", "grocery", "fruits", "masala"];
   const PACKET_CATS = ["dairy", "home_products"];
@@ -629,346 +497,18 @@
     return [];
   }
 
-  /* ================= SECURE AUTH, REGISTER, PASSWORD RESET & AUTO-LOCK ================= */
-  function emailToKey(email) {
-    return String(email || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
-  }
-
-  async function hashPassword(str) {
-    const data = new TextEncoder().encode("KO_SALT_" + String(str));
-    const buf = await crypto.subtle.digest("SHA-256", data);
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  function getLockedSession() {
+  function getShopStatusMap() {
     try {
-      const s = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null");
-      return (s && s.locked && s.phone && s.name) ? s : null;
-    } catch (e) { return null; }
+      const m = JSON.parse(localStorage.getItem(SHOP_STATUS_KEY) || "{}");
+      return m && typeof m === "object" ? m : {};
+    } catch (e) { return {}; }
   }
 
-  function setAuthMsg(text, type = "err") {
-    const el = document.getElementById("authMessageBox");
-    if (!el) return;
-    if (!text) { el.className = "auth-msg"; el.textContent = ""; return; }
-    el.className = "auth-msg " + type;
-    el.textContent = text;
+  function isShopOpenForItem(item) {
+    if (!item || !item.shopId) return true;
+    const map = getShopStatusMap();
+    return map[item.shopId] === undefined ? true : Boolean(map[item.shopId]);
   }
-
-  function switchAuthMode(mode) {
-    setAuthMsg("");
-    const isLogin = mode === "login";
-    document.getElementById("authLoginPane").style.display = isLogin ? "block" : "none";
-    document.getElementById("authRegisterPane").style.display = isLogin ? "none" : "block";
-    document.getElementById("authBtnLogin").classList.toggle("active", isLogin);
-    document.getElementById("authBtnRegister").classList.toggle("active", !isLogin);
-  }
-
-  function openForgotPasswordBox() {
-    document.getElementById("forgotPasswordPanel").style.display = "block";
-  }
-
-  function detectRegisterGps() {
-    if (!navigator.geolocation) {
-      toast("ನಿಮ್ಮ ಬ್ರೌಸರ್ GPS ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.");
-      return;
-    }
-    toast("📍 Live GPS ಪಡೆಯಲಾಗುತ್ತಿದೆ...");
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = Number(pos.coords.latitude.toFixed(6));
-        const lng = Number(pos.coords.longitude.toFixed(6));
-        registerGpsCoords = { lat, lng };
-        detectedGpsCoords = { lat, lng };
-        document.getElementById("regGpsStatus").innerHTML = `✅ GPS Locked: <b>${lat}, ${lng}</b>`;
-        const addrInp = document.getElementById("regAddrInput");
-        if (addrInp && !addrInp.value.trim()) {
-          addrInp.value = `GPS (${lat}, ${lng}) - `;
-        }
-        toast("📍 GPS Location ಸಿದ್ಧವಾಗಿದೆ!");
-      },
-      () => {
-        toast("Location Permission Allow ಮಾಡಿ.");
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  }
-
-  async function firebaseAuthRest(endpoint, payload) {
-    try {
-      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${endpoint}?key=${FIREBASE_WEB_API_KEY}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) return { ok: false, error: data?.error?.message || "AUTH_ERROR" };
-      return { ok: true, data };
-    } catch (e) {
-      return { ok: false, error: "NETWORK_ERROR" };
-    }
-  }
-
-  async function sendResetEmailToUser() {
-    const email = (document.getElementById("forgotEmailInput").value || "").trim().toLowerCase();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setAuthMsg("ದಯವಿಟ್ಟು ಸರಿಯಾದ Email ID ನಮೂದಿಸಿ.", "err");
-      return;
-    }
-
-    const fbRes = await firebaseAuthRest("sendOobCode", { requestType: "PASSWORD_RESET", email });
-    if (fbRes.ok) {
-      setAuthMsg(`✅ Password Reset ಲಿಂಕ್ ಅನ್ನು ${email} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ! ನಿಮ್ಮ Email Inbox / Spam ಪರಿಶೀಲಿಸಿ.`, "ok");
-      toast("📧 Password Reset Email ಕಳುಹಿಸಲಾಗಿದೆ!");
-      return;
-    }
-
-    const eKey = emailToKey(email);
-    const dbUser = await rtdbGet(`users/${eKey}`);
-    if (!dbUser) {
-      setAuthMsg("❌ ಈ Email ID ನೊಂದಿಗೆ ಯಾವುದೇ ಖಾತೆ ರಿಜಿಸ್ಟರ್ ಆಗಿಲ್ಲ.", "err");
-      return;
-    }
-
-    await rtdbPut(`password_resets/${eKey}`, {
-      email,
-      phone: dbUser.phone || "",
-      name: dbUser.name || "",
-      requestedAt: new Date().toLocaleString()
-    });
-    setAuthMsg(`📩 ${email} ಗೆ Password Reset ವಿನಂತಿ ದಾಖಲಾಗಿದೆ. Firebase Console ನಲ್ಲಿ Email/Password Auth ಸಕ್ರಿಯವಾಗಿದ್ದರೆ ತಕ್ಷಣ Email ಬರುತ್ತದೆ.`, "ok");
-  }
-
-  async function triggerProfilePasswordReset() {
-    const session = getLockedSession();
-    if (!session || !session.email) {
-      toast("ಈ ಖಾತೆಗೆ Email ಲಿಂಕ್ ಆಗಿಲ್ಲ.");
-      return;
-    }
-    const fbRes = await firebaseAuthRest("sendOobCode", { requestType: "PASSWORD_RESET", email: session.email });
-    if (fbRes.ok) {
-      toast(`📧 Password Reset ಲಿಂಕ್ ${session.email} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!`);
-    } else {
-      await rtdbPut(`password_resets/${emailToKey(session.email)}`, {
-        email: session.email,
-        phone: session.phone,
-        requestedAt: new Date().toLocaleString()
-      });
-      toast(`📩 ${session.email} ಗೆ Password Reset ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ.`);
-    }
-  }
-
-  async function handleUserRegister() {
-    const name = (document.getElementById("regNameInput").value || "").trim();
-    const phone = (document.getElementById("regPhoneInput").value || "").trim();
-    const email = (document.getElementById("regEmailInput").value || "").trim().toLowerCase();
-    const pass = (document.getElementById("regPassInput").value || "").trim();
-    const pass2 = (document.getElementById("regPassConfirmInput").value || "").trim();
-    const addr = (document.getElementById("regAddrInput").value || "").trim();
-
-    if (!name) { setAuthMsg("ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ನಮೂದಿಸಿ.", "err"); return; }
-    if (!/^[6-9][0-9]{9}$/.test(phone)) { setAuthMsg("ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ.", "err"); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setAuthMsg("ಸರಿಯಾದ Email ID ನಮೂದಿಸಿ.", "err"); return; }
-    if (pass.length < 6) { setAuthMsg("Password ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.", "err"); return; }
-    if (pass !== pass2) { setAuthMsg("Password ಮತ್ತು Confirm Password ಒಂದೇ ಆಗಿಲ್ಲ.", "err"); return; }
-    if (!registerGpsCoords) { setAuthMsg("ದಯವಿಟ್ಟು '📍 Get Live GPS' ಒತ್ತಿ ನಿಮ್ಮ GPS Location ಪಡೆಯಿರಿ.", "err"); return; }
-    if (!addr || addr.length < 6) { setAuthMsg("ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪೂರ್ಣ ವಿಳಾಸ ಮತ್ತು Landmark ನಮೂದಿಸಿ.", "err"); return; }
-
-    const btn = document.getElementById("registerSubmitBtn");
-    btn.disabled = true;
-    btn.textContent = "⏳ Registering & Locking...";
-
-    const eKey = emailToKey(email);
-    const allUsers = (await rtdbGet("users")) || {};
-    const duplicatePhone = Object.values(allUsers).find(u => u && String(u.phone || "").trim() === phone);
-    if (duplicatePhone) {
-      btn.disabled = false;
-      btn.textContent = "✅ Register, Lock & Enter App";
-      setAuthMsg("❌ ಈ ಮೊಬೈಲ್ ನಂಬರ್ ಈಗಾಗಲೇ ರಿಜಿಸ್ಟರ್ ಆಗಿದೆ. Login ಟ್ಯಾಬ್ ಬಳಸಿ ಲಾಗಿನ್ ಆಗಿ.", "err");
-      return;
-    }
-
-    const existingEmail = await rtdbGet(`users/${eKey}`);
-    if (existingEmail && existingEmail.email) {
-      btn.disabled = false;
-      btn.textContent = "✅ Register, Lock & Enter App";
-      setAuthMsg("❌ ಈ Email ಈಗಾಗಲೇ ರಿಜಿಸ್ಟರ್ ಆಗಿದೆ. Login ಟ್ಯಾಬ್ ಬಳಸಿ ಲಾಗಿನ್ ಆಗಿ.", "err");
-      return;
-    }
-
-    const fbSignUp = await firebaseAuthRest("signUp", { email, password: pass, returnSecureToken: true });
-    const uid = (fbSignUp.ok && fbSignUp.data?.localId) ? fbSignUp.data.localId : ("USR_" + Date.now());
-    const passHash = await hashPassword(pass);
-    const refCode = "KO-" + phone.slice(-4);
-
-    const userRecord = {
-      uid,
-      email,
-      name,
-      phone,
-      addr,
-      lat: registerGpsCoords.lat,
-      lng: registerGpsCoords.lng,
-      passHash,
-      refCode,
-      blocked: false,
-      createdAt: new Date().toLocaleString()
-    };
-
-    await rtdbPut(`users/${eKey}`, userRecord);
-
-    const sessionObj = {
-      locked: true,
-      uid,
-      email,
-      name,
-      phone,
-      addr,
-      lat: registerGpsCoords.lat,
-      lng: registerGpsCoords.lng,
-      refCode,
-      loggedInAt: new Date().toLocaleString()
-    };
-
-    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sessionObj));
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(sessionObj));
-    detectedGpsCoords = { lat: registerGpsCoords.lat, lng: registerGpsCoords.lng };
-
-    btn.disabled = false;
-    btn.textContent = "✅ Register, Lock & Enter App";
-    syncCustomerAuthUI();
-    toast(`🔒 ಸ್ವಾಗತ ${name}! ನಿಮ್ಮ ಖಾತೆ ಲಾಕ್ ಆಗಿದೆ.`);
-  }
-
-  // Login using Mobile Number OR Name + Password
-  async function handleUserLogin() {
-    const loginId = (document.getElementById("loginIdInput").value || "").trim();
-    const pass = (document.getElementById("loginPasswordInput").value || "").trim();
-
-    if (!loginId || !pass) {
-      setAuthMsg("Mobile Number ಅಥವಾ Name ಮತ್ತು Password ನಮೂದಿಸಿ.", "err");
-      return;
-    }
-
-    const btn = document.getElementById("loginSubmitBtn");
-    btn.disabled = true;
-    btn.textContent = "⏳ Verifying...";
-
-    const passHash = await hashPassword(pass);
-    const allUsersObj = (await rtdbGet("users")) || {};
-    const usersList = Object.entries(allUsersObj).map(([k, v]) => ({ _key: k, ...(v || {}) }));
-
-    const cleanDigits = loginId.replace(/\D/g, "");
-    const lowerName = loginId.toLowerCase();
-
-    const matchedUser = usersList.find(u => {
-      const uPhone = String(u.phone || "").replace(/\D/g, "");
-      const uName = String(u.name || "").trim().toLowerCase();
-      const byPhone = cleanDigits.length === 10 && uPhone === cleanDigits;
-      const byName = uName && uName === lowerName;
-      return byPhone || byName;
-    });
-
-    if (!matchedUser) {
-      btn.disabled = false;
-      btn.textContent = "🔓 Secure Login & Lock Session";
-      setAuthMsg("❌ ಈ Mobile Number ಅಥವಾ Name ನೊಂದಿಗೆ ಯಾವುದೇ ಖಾತೆ ಸಿಕ್ಕಿಲ್ಲ. New Register ಮಾಡಿ.", "err");
-      return;
-    }
-
-    if (matchedUser.blocked) {
-      btn.disabled = false;
-      btn.textContent = "🔓 Secure Login & Lock Session";
-      setAuthMsg("🚫 Fake Order / ನಿಯಮ ಉಲ್ಲಂಘನೆಯ ಕಾರಣದಿಂದ ನಿಮ್ಮ ಖಾತೆ Block ಆಗಿದೆ.", "err");
-      return;
-    }
-
-    let validPass = matchedUser.passHash === passHash;
-
-    // Sync if user reset password via Firebase Email Reset link
-    if (!validPass && matchedUser.email) {
-      const fbSignIn = await firebaseAuthRest("signInWithPassword", {
-        email: matchedUser.email,
-        password: pass,
-        returnSecureToken: true
-      });
-      if (fbSignIn.ok) {
-        validPass = true;
-        matchedUser.passHash = passHash;
-        await rtdbPut(`users/${matchedUser._key}`, {
-          uid: matchedUser.uid,
-          email: matchedUser.email,
-          name: matchedUser.name,
-          phone: matchedUser.phone,
-          addr: matchedUser.addr,
-          lat: matchedUser.lat,
-          lng: matchedUser.lng,
-          passHash,
-          refCode: matchedUser.refCode,
-          blocked: !!matchedUser.blocked,
-          createdAt: matchedUser.createdAt || new Date().toLocaleString()
-        });
-      }
-    }
-
-    if (!validPass) {
-      btn.disabled = false;
-      btn.textContent = "🔓 Secure Login & Lock Session";
-      setAuthMsg("❌ ತಪ್ಪಾದ Password! Forgot Password ಬಳಸಿ Email ಮೂಲಕ ರೀಸೆಟ್ ಮಾಡಬಹುದು.", "err");
-      return;
-    }
-
-    const sessionObj = {
-      locked: true,
-      uid: matchedUser.uid || ("USR_" + Date.now()),
-      email: matchedUser.email || "",
-      name: matchedUser.name,
-      phone: matchedUser.phone,
-      addr: matchedUser.addr || "",
-      lat: matchedUser.lat || "",
-      lng: matchedUser.lng || "",
-      refCode: matchedUser.refCode || ("KO-" + String(matchedUser.phone || "0000").slice(-4)),
-      loggedInAt: new Date().toLocaleString()
-    };
-
-    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sessionObj));
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(sessionObj));
-    if (sessionObj.lat && sessionObj.lng) {
-      detectedGpsCoords = { lat: safeNum(sessionObj.lat), lng: safeNum(sessionObj.lng) };
-    }
-
-    btn.disabled = false;
-    btn.textContent = "🔓 Secure Login & Lock Session";
-    syncCustomerAuthUI();
-    toast(`🔓 ಸ್ವಾಗತ ${sessionObj.name}! ನಿಮ್ಮ ಖಾತೆ ಲಾಕ್ ಆಗಿದೆ.`);
-  }
-
-  function logoutCustomerAccount() {
-    if (!confirm("ನೀವು ಖಾತೆಯಿಂದ Logout ಆಗಲು ಬಯಸುವಿರಾ?")) return;
-    localStorage.removeItem(AUTH_SESSION_KEY);
-    closeModal("accountModal");
-    syncCustomerAuthUI();
-    toast("🔒 Logout ಆಗಿದೆ.");
-  }
-
-  function syncCustomerAuthUI() {
-    const session = getLockedSession();
-    const gate = document.getElementById("userAuthGate");
-    const app = document.getElementById("customerMainApp");
-
-    if (!session) {
-      gate.style.display = "flex";
-      app.style.display = "none";
-      return;
-    }
-
-    gate.style.display = "none";
-    app.style.display = "block";
-    document.getElementById("hdrVerifiedUserChip").textContent = `🔒 ${session.name}`;
-    document.getElementById("hdrUserPhoneTag").textContent = `📞 ${session.phone}`;
-    loadProfileIntoForm();
-  }
-  /* ===================================================================================== */
 
   function openWhatsAppDirect(text) {
     const url = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -1140,20 +680,11 @@
 
   async function pullCustomerCloud() {
     if (isUserTyping()) return;
-    const session = getLockedSession();
-    const userCheckPromise = (session && session.email) ? rtdbGet(`users/${emailToKey(session.email)}`) : Promise.resolve(null);
-
-    const [ordersRaw, catalogRaw, itemsRaw, couponsRaw, adsRaw, zonesRaw, catsRaw, config, refEarnRaw, cloudUser] = await Promise.all([
+    const [ordersRaw, catalogRaw, itemsRaw, couponsRaw, adsRaw, zonesRaw, catsRaw, config, refEarnRaw, shopStatus, cloudWdRaw] = await Promise.all([
       rtdbGet("orders"), rtdbGet("catalog"), rtdbGet("items"), rtdbGet("coupons"), rtdbGet("ads"),
-      rtdbGet("zones"), rtdbGet("cats"), rtdbGet("config"), rtdbGet("refer_earnings"), userCheckPromise
+      rtdbGet("zones"), rtdbGet("cats"), rtdbGet("config"), rtdbGet("refer_earnings"),
+      rtdbGet("shop_status"), rtdbGet("user_withdraws")
     ]);
-
-    if (cloudUser && cloudUser.blocked) {
-      localStorage.removeItem(AUTH_SESSION_KEY);
-      syncCustomerAuthUI();
-      setAuthMsg("🚫 ನಿಮ್ಮ ಖಾತೆ Admin ಕಡೆಯಿಂದ Block ಆಗಿದೆ.", "err");
-      return;
-    }
 
     const orders = ordersRaw !== null ? normalizeArr(ordersRaw) : null;
     const catalog = catalogRaw !== null ? normalizeArr(catalogRaw) : null;
@@ -1162,6 +693,7 @@
     const ads = adsRaw !== null ? normalizeArr(adsRaw) : null;
     const zones = zonesRaw !== null ? normalizeArr(zonesRaw) : null;
     const refEarn = refEarnRaw !== null ? normalizeArr(refEarnRaw) : null;
+    const cloudWd = cloudWdRaw !== null ? normalizeArr(cloudWdRaw) : null;
 
     if (Array.isArray(orders)) localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
 
@@ -1190,10 +722,16 @@
     }
     if (config && typeof config === "object") localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
     if (Array.isArray(refEarn)) localStorage.setItem(REFER_EARN_KEY, JSON.stringify(refEarn));
+    if (shopStatus && typeof shopStatus === "object") localStorage.setItem(SHOP_STATUS_KEY, JSON.stringify(shopStatus));
+    if (Array.isArray(cloudWd)) {
+      const mergedWd = mergeById(getUserWithdraws(), cloudWd, "id");
+      localStorage.setItem(WITHDRAW_KEY, JSON.stringify(mergedWd));
+      localStorage.setItem(LEGACY_WITHDRAW_KEY, JSON.stringify(mergedWd));
+    }
 
     syncReferralsWithOrders();
 
-    const snap = JSON.stringify({ orders, combinedCatalog, coupons, ads, zones, catsRaw, config, refEarn });
+    const snap = JSON.stringify({ orders, combinedCatalog, coupons, ads, zones, catsRaw, config, refEarn, shopStatus, cloudWd });
     if (snap !== lastSnapshot) {
       lastSnapshot = snap;
       applyHeaderTagline();
@@ -1244,7 +782,7 @@
   }
 
   function getCatalog() {
-    const raw = localStorage.getItem(CATALOG_KEY);
+    const raw = localStorage.getItem(CATALOG_KEY) || localStorage.getItem(ITEMS_KEY);
     if (!raw) { localStorage.setItem(CATALOG_KEY, JSON.stringify(DEFAULT_CATALOG)); return [...DEFAULT_CATALOG]; }
     try {
       const a = normalizeArr(JSON.parse(raw));
@@ -1263,11 +801,7 @@
   }
 
   function getProfile() {
-    try {
-      const sess = getLockedSession() || {};
-      const prof = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
-      return { ...prof, ...sess };
-    } catch (e) { return {}; }
+    try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch (e) { return {}; }
   }
 
   function getOrCreateUserRefCode() {
@@ -1318,8 +852,8 @@
   function getUserWithdraws() {
     try {
       const a = normalizeArr(JSON.parse(localStorage.getItem(WITHDRAW_KEY) || "[]"));
-      if (a.length) return a;
-      return normalizeArr(JSON.parse(localStorage.getItem(LEGACY_WITHDRAW_KEY) || "[]"));
+      const b = normalizeArr(JSON.parse(localStorage.getItem(LEGACY_WITHDRAW_KEY) || "[]"));
+      return mergeById(a, b, "id");
     } catch (e) { return []; }
   }
 
@@ -1328,8 +862,8 @@
     const refCode = getOrCreateUserRefCode();
     if (document.getElementById("profName")) document.getElementById("profName").value = p.name || "";
     if (document.getElementById("profPhone")) document.getElementById("profPhone").value = p.phone || "";
-    if (document.getElementById("profEmail")) document.getElementById("profEmail").value = p.email || "";
     if (document.getElementById("profHouse")) document.getElementById("profHouse").value = p.house || "";
+    if (document.getElementById("profPin")) document.getElementById("profPin").value = p.pin || "";
     if (document.getElementById("profAddr")) document.getElementById("profAddr").value = p.addr || "";
     if (document.getElementById("myRefCodeDisplay")) document.getElementById("myRefCodeDisplay").textContent = refCode;
 
@@ -1346,32 +880,28 @@
     }
   }
 
-  async function saveUserProfile() {
-    const session = getLockedSession();
-    if (!session) return;
+  function saveUserProfile() {
     const name = (document.getElementById("profName").value || "").trim();
+    const phone = (document.getElementById("profPhone").value || "").trim();
     const house = (document.getElementById("profHouse").value || "").trim();
+    const pin = (document.getElementById("profPin").value || "").trim();
     const addr = (document.getElementById("profAddr").value || "").trim();
-    if (!name || !addr) {
-      toast("ಹೆಸರು ಮತ್ತು ವಿಳಾಸ ನಮೂದಿಸಿ.");
+    if (!name || !/^[6-9][0-9]{9}$/.test(phone) || !addr) {
+      toast("ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ವಿಳಾಸ ನಮೂದಿಸಿ.");
+      return;
+    }
+    if (pin && !/^[0-9]{4}$/.test(pin)) {
+      toast("Profile PIN 4 ಅಂಕಿಗಳಾಗಿರಬೇಕು (ಉದಾ: 1234).");
       return;
     }
     const prev = getProfile();
-    const refCode = prev.refCode || ("KO-" + session.phone.slice(-4));
+    const refCode = prev.refCode || ("KO-" + phone.slice(-4));
     const lat = detectedGpsCoords ? detectedGpsCoords.lat : (prev.lat || "");
     const lng = detectedGpsCoords ? detectedGpsCoords.lng : (prev.lng || "");
-    const updated = { ...prev, name, house, addr, refCode, lat, lng, locked: true };
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
-    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(updated));
-
-    if (session.email) {
-      const eKey = emailToKey(session.email);
-      const dbUser = (await rtdbGet(`users/${eKey}`)) || {};
-      await rtdbPut(`users/${eKey}`, { ...dbUser, name, house, addr, lat, lng });
-    }
-
-    syncCustomerAuthUI();
-    toast("Profile ಸೇವ್ ಆಗಿದೆ!");
+    const profileObj = { ...prev, name, phone, house, pin, addr, refCode, lat, lng };
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profileObj));
+    document.getElementById("myRefCodeDisplay").textContent = refCode;
+    toast("Profile ಸೇವ್ ಆಗಿದೆ! Referral Code: " + refCode);
   }
 
   function detectRealLocation(target) {
@@ -1393,7 +923,7 @@
           if (addrBox && !addrBox.value.trim()) {
             addrBox.value = `GPS Location (${lat}, ${lng})`;
           }
-          toast("📍 GPS Location ಸೆಟ್ ಆಗಿದೆ! Update Profile ಒತ್ತಿ.");
+          toast("📍 GPS Location ಸೆಟ್ ಆಗಿದೆ! Save Profile ಒತ್ತಿ.");
         } else {
           const cAddr = document.getElementById("cAddr");
           if (cAddr && !cAddr.value.trim()) {
@@ -1406,7 +936,7 @@
         }
       },
       () => {
-        toast("Location Permission Allow ಮಾಡಿ.");
+        toast("Location Permission Allow ಮಾಡಿ ಅಥವಾ ಕೈಯಿಂದ ವಿಳಾಸ ಬರೆಯಿರಿ.");
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
@@ -1434,12 +964,10 @@
   function renderMyOrdersHistory() {
     const p = getProfile();
     const myPhone = String(p.phone || "").replace(/\D/g, "");
-    const myEmail = String(p.email || "").toLowerCase();
     const allOrders = getOrders().filter(Boolean);
-    const orders = allOrders.filter(o =>
-      (myPhone && String(o.phone || "").replace(/\D/g, "") === myPhone) ||
-      (myEmail && String(o.userEmail || "").toLowerCase() === myEmail)
-    );
+    const orders = myPhone
+      ? allOrders.filter(o => String(o.phone || "").replace(/\D/g, "") === myPhone)
+      : allOrders;
 
     const box = document.getElementById("myOrdersHistoryBox");
     if (!orders.length) {
@@ -1533,7 +1061,7 @@
         <div class="order-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <b>₹${safeNum(w.amount, 0)} • ${esc(w.method || "UPI")}</b>
-            <span class="pill ${w.status === "Paid" ? "open" : ""}">${esc(w.status || "Sent via WhatsApp")}</span>
+            <span class="pill ${w.status === "Paid" ? "open" : ""}">${w.status === "Paid" ? "Payment Success (Paid)" : esc(w.status || "Pending")}</span>
           </div>
           <small style="color:var(--muted); display:block; margin-top:3px;">${esc(w.destSummary || "")} • ${esc(w.createdAt || "")}</small>
         </div>
@@ -1574,7 +1102,6 @@
       id: wdId,
       userName: p.name || "Customer",
       userPhone: p.phone || "",
-      userEmail: p.email || "",
       amount: amt,
       method,
       destSummary,
@@ -1796,7 +1323,10 @@
       const isP = isPacketCat(itemCat);
       const hasCut = isCutPieceCat(itemCat);
       const unitSuffix = getUnitShortSuffix(itemCat);
-      const inStock = it.inStock !== false;
+      const shopIsOpen = isShopOpenForItem(it);
+      const inStock = it.inStock !== false && shopIsOpen;
+      const statusBadgeText = !shopIsOpen ? "Shop Closed" : (it.inStock !== false ? "In Stock" : "Out of Stock");
+      const btnText = !shopIsOpen ? "Shop Closed" : (it.inStock !== false ? "+ Add to Cart" : "Out of Stock");
 
       const mediaHtml = isSafeUrl(it.img)
         ? `<img src="${esc(it.img)}" alt="${esc(it.name)}">`
@@ -1850,13 +1380,13 @@
           <div class="prod-body">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <h3>${esc(it.name)}</h3>
-              <span class="pill ${inStock ? "open" : "closed"}">${inStock ? "In Stock" : "Out of Stock"}</span>
+              <span class="pill ${inStock ? "open" : "closed"}">${statusBadgeText}</span>
             </div>
             <small style="color:var(--muted);">₹${safeNum(it.pricePer500g, 0)} ${esc(unitSuffix)}</small>
             ${qtyControlHtml}
             <div class="price-bar">
               <span class="price-now" id="pr_${esc(it.id)}">₹${initPrice}</span>
-              <button type="button" class="btn btn-sm" ${inStock ? "" : "disabled"} onclick="addToCart('${esc(it.id)}')">${inStock ? "+ Add to Cart" : "Out of Stock"}</button>
+              <button type="button" class="btn btn-sm" ${inStock ? "" : "disabled"} onclick="addToCart('${esc(it.id)}')">${btnText}</button>
             </div>
           </div>
         </div>
@@ -1892,9 +1422,9 @@
   }
 
   function addToCart(id) {
-    if (!getLockedSession()) { syncCustomerAuthUI(); return; }
-    const item = getCatalog().find(i => i && i.id === id);
+    const item = getCatalog().find(i => i && String(i.id) === String(id));
     if (!item || item.inStock === false) { toast("ಈ ಐಟಂ ಸದ್ಯಕ್ಕೆ Stock ಇಲ್ಲ."); return; }
+    if (!isShopOpenForItem(item)) { toast("ಈ ಶಾಪ್ ಸದ್ಯಕ್ಕೆ CLOSED ಆಗಿದೆ."); return; }
 
     const itemCat = inferItemCategory(item);
     const isW = isWeightBasedCat(itemCat);
@@ -1990,19 +1520,12 @@
   }
 
   function openCartModal() {
-    const session = getLockedSession();
-    if (!session) { syncCustomerAuthUI(); return; }
     const p = getProfile();
-    document.getElementById("cName").value = p.name || session.name || "";
-    document.getElementById("cPhone").value = session.phone || p.phone || "";
+    if (!document.getElementById("cName").value && p.name) document.getElementById("cName").value = p.name;
+    if (!document.getElementById("cPhone").value && p.phone) document.getElementById("cPhone").value = p.phone;
     if (!document.getElementById("cHouse").value && p.house) document.getElementById("cHouse").value = p.house;
-    if (!document.getElementById("cAddr").value && (p.addr || session.addr)) document.getElementById("cAddr").value = p.addr || session.addr;
-    if ((p.lat || session.lat) && (p.lng || session.lng) && !detectedGpsCoords) {
-      detectedGpsCoords = { lat: safeNum(p.lat || session.lat), lng: safeNum(p.lng || session.lng) };
-    }
-    if (detectedGpsCoords) {
-      document.getElementById("cartGpsStatus").textContent = `✓ Verified GPS Attached (${detectedGpsCoords.lat}, ${detectedGpsCoords.lng})`;
-    }
+    if (!document.getElementById("cAddr").value && p.addr) document.getElementById("cAddr").value = p.addr;
+    if (p.lat && p.lng && !detectedGpsCoords) detectedGpsCoords = { lat: safeNum(p.lat), lng: safeNum(p.lng) };
     renderAvailableCouponChips();
     renderCartModal();
     openModal("cartModal");
@@ -2048,7 +1571,6 @@
     mergedOrders.sort((a, b) => safeNum(b.createdTs, 0) - safeNum(a.createdTs, 0));
     localStorage.setItem(ORDERS_KEY, JSON.stringify(mergedOrders));
     await rtdbPut("orders", mergedOrders);
-    localStorage.setItem(LAST_ORDER_TS_KEY, String(Date.now()));
 
     const friendCode = (document.getElementById("cFriendRefCode")?.value || "").trim().toUpperCase();
     const myOwnCode = getOrCreateUserRefCode().toUpperCase();
@@ -2081,60 +1603,29 @@
 
   async function submitOrder() {
     if (!cart.length) return;
-    const session = getLockedSession();
-    if (!session) {
-      syncCustomerAuthUI();
-      toast("🔒 ಆರ್ಡರ್ ಮಾಡಲು ಮೊದಲು Login ಆಗಬೇಕು.");
-      return;
-    }
-
-    // Anti-Fake Order Guard 1: 3-minute cooldown
-    const lastTs = safeNum(localStorage.getItem(LAST_ORDER_TS_KEY), 0);
-    if (lastTs && (Date.now() - lastTs) < 180000) {
-      const waitSec = Math.ceil((180000 - (Date.now() - lastTs)) / 1000);
-      toast(`⏳ ಸುರಕ್ಷತಾ ನಿಯಮ: ಮುಂದಿನ ಆರ್ಡರ್‌ಗೆ ${waitSec} ಸೆಕೆಂಡ್ ಕಾಯಿರಿ.`);
-      return;
-    }
-
-    // Anti-Fake Order Guard 2: Max 3 active undelivered orders at a time
-    const activeOrdersCount = getOrders().filter(o =>
-      o && String(o.phone || "").replace(/\D/g, "") === session.phone &&
-      !["Delivered", "Cancelled", "Rejected"].includes(String(o.status || ""))
-    ).length;
-    if (activeOrdersCount >= 3) {
-      toast("⚠️ ನಿಮ್ಮ 3 ಆರ್ಡರ್‌ಗಳು ಈಗಾಗಲೇ ಪ್ರಗತಿಯಲ್ಲಿವೆ. ಅವು Delivered ಆದ ನಂತರ ಹೊಸ ಆರ್ಡರ್ ಮಾಡಿ.");
-      return;
-    }
-
     const name = (document.getElementById("cName").value || "").trim();
-    const phone = session.phone;
+    const phone = (document.getElementById("cPhone").value || "").trim();
     const house = (document.getElementById("cHouse").value || "").trim();
     const rawAddr = (document.getElementById("cAddr").value || "").trim();
     const note = (document.getElementById("cNote").value || "").trim();
-
     if (!name || !/^[6-9][0-9]{9}$/.test(phone) || !rawAddr) {
-      toast("ಹೆಸರು, Verified ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ವಿಳಾಸ ನಮೂದಿಸಿ.");
-      return;
-    }
-    if (!detectedGpsCoords) {
-      toast("📍 ನಿಖರ ಡೆಲಿವರಿಗಾಗಿ 'Refresh Live GPS' ಒತ್ತಿ.");
+      toast("ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ವಿಳಾಸ ನಮೂದಿಸಿ.");
       return;
     }
 
     const addr = house ? `${house}, ${rawAddr}` : rawAddr;
     const prevP = getProfile();
-    const updatedSession = {
+    const p = {
       ...prevP,
-      ...session,
       name,
+      phone,
       house,
       addr: rawAddr,
-      lat: detectedGpsCoords.lat,
-      lng: detectedGpsCoords.lng,
-      locked: true
+      refCode: prevP.refCode || ("KO-" + phone.slice(-4)),
+      lat: detectedGpsCoords ? detectedGpsCoords.lat : (prevP.lat || ""),
+      lng: detectedGpsCoords ? detectedGpsCoords.lng : (prevP.lng || "")
     };
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(updatedSession));
-    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(updatedSession));
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
 
     const zone = document.getElementById("zoneSelect").value;
     const b = computeBill(cart);
@@ -2150,13 +1641,10 @@
       id: orderId,
       deliveryOtp,
       otpVerified: false,
-      userUid: session.uid,
-      userEmail: session.email,
-      verifiedAccount: true,
       name, phone, zone, addr, note,
       cat: primaryCat,
-      lat: detectedGpsCoords.lat,
-      lng: detectedGpsCoords.lng,
+      lat: detectedGpsCoords ? detectedGpsCoords.lat : null,
+      lng: detectedGpsCoords ? detectedGpsCoords.lng : null,
       distanceKm,
       items: [...cart],
       itemTotal: b.itemTotal,
@@ -2194,8 +1682,8 @@
         currency: "INR",
         name: "KundaOne",
         description: `Order #${orderId} (${zone})`,
-        prefill: { name, contact: phone, email: session.email },
-        notes: { orderId, zone, merchantId: RAZORPAY_MERCHANT_ID, userUid: session.uid },
+        prefill: { name, contact: phone },
+        notes: { orderId, zone, merchantId: RAZORPAY_MERCHANT_ID },
         theme: { color: "#0b2545" },
         handler: async function (response) {
           baseOrder.paymentStatus = "Paid Online";
@@ -2223,7 +1711,6 @@
 
   window.addEventListener("error", () => {});
   window.addEventListener("unhandledrejection", () => {});
-  syncCustomerAuthUI();
   applyHeaderTagline();
   renderZones();
   renderCats();
